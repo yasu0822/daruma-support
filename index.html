@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>だるま大合戦 公式サイト</title>
+<meta name="claude:search" content="和風の合戦ゲーム「だるま大合戦」シリーズの公式サイト。iPhoneアプリ「だるま大合戦」「だるま大合戦2」の紹介、あらすじ、キャラクター、遊び方、お知らせをまとめ、制作中の「だるま大合戦3」も載せています。朱と墨と和紙の色で、ゲームの絵をそのまま使い、スクロールするとキャラクターが動いたり、ころ丸が画面の上を転がったりします。">
+<meta name="description" content="だるまの「ころ丸」が、仲間をくり出して敵の陣に挑む。iPhoneアプリ「だるま大合戦」シリーズの公式サイトです。あらすじ・キャラクター・遊び方・お知らせ。">
+<meta name="theme-color" content="#1b1311">
+<!-- SNS で URL を貼ったときに出る絵と文 -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="だるま大合戦 公式サイト">
+<meta property="og:title" content="だるま大合戦 公式サイト">
+<meta property="og:description" content="だるまの「ころ丸」が、仲間をくり出して敵の陣に挑む。iPhoneアプリ「だるま大合戦」シリーズの公式サイト。">
+<meta property="og:url" content="https://yasu0822.github.io/daruma-support/">
+<meta property="og:image" content="https://yasu0822.github.io/daruma-support/img/ogp.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="icon" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+/* だるま大合戦の色：漆（うるし）・朱・金・和紙・墨。ゲームと同じ色を、昼も夜も同じに使う */
+:root{color-scheme:light;--ur:#1b1311;--ur2:#2a1d19;--shu:#d6402b;--shu2:#a8291b;--kin:#e6b65a;--washi:#f1e7d2;--washi2:#f6eedb;--sumi:#231a17;--d:"Dela Gothic One","Hiragino Sans","Yu Gothic",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+body{margin:0;background:var(--washi);color:var(--sumi);font:500 16px/1.75 "Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic",sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--d);font-weight:400;line-height:1.15;margin:0}
+.band{overflow-x:clip;padding-block:clamp(44px,7vw,88px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.sec-h{font-size:clamp(32px,5vw,48px);margin-bottom:10px}
+.sec-l{margin:0 0 clamp(24px,4vw,40px);max-width:42em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 22px;border-radius:999px;font:900 16px/1.2 "Zen Maru Gothic",sans-serif;text-decoration:none;border:3px solid var(--sumi);background:var(--shu);color:#fff;box-shadow:0 4px 0 var(--sumi);transition:transform .12s}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(2px);box-shadow:0 2px 0 var(--sumi)}
+.btn.kin{background:var(--kin);color:var(--sumi)}.btn.ghost{background:var(--washi2);color:var(--sumi)}
+.btn.off{background:#cfc4b2;color:#6b5f55;box-shadow:none;pointer-events:none}.btn.off::after{content:"（準備中）";font-weight:700}
+a:focus-visible,button:focus-visible{outline:3px solid var(--kin);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+/* うごき：スクロールすると出てくる・さわると跳ねる・ころ丸が画面の上を転がる */
+.js .rv{opacity:0;transform:translateY(30px);transition:opacity .6s ease,transform .8s cubic-bezier(.2,.9,.3,1.3);transition-delay:calc(var(--i,0) * 80ms)}
+.js .rv.pop{transform:scale(.55) rotate(-8deg)}
+.js .rv.hanko{transform:scale(1.9) rotate(-7deg);transition-timing-function:ease,cubic-bezier(.3,1.5,.5,1)}
+.js .rv.fromL{transform:translateX(-48px)}.js .rv.fromR{transform:translateX(48px)}
+.js .rv.in{opacity:1;transform:none}
+.grid li{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.grid li img{transform-origin:50% 92%;transition:translate .2s}
+.grid li:hover img{translate:0 -6px}
+.grid li.in img{animation:koron .9s ease-in-out calc(var(--i,0) * 80ms + .25s) backwards}
+.grid li.hop img{animation:jump .7s ease-out}
+@keyframes koron{0%{rotate:0deg}25%{rotate:-12deg}50%{rotate:9deg}75%{rotate:-4deg}100%{rotate:0deg}}
+.card.in .no{animation:spin .8s cubic-bezier(.3,1.5,.5,1) calc(var(--i,0) * 80ms + .35s) backwards}
+@keyframes spin{from{transform:rotate(-200deg) scale(0)}}
+.card .pic img:not(.sil){transition:transform .6s ease}.card:hover .pic img:not(.sil){transform:scale(1.05)}
+.steps li:nth-child(odd) .phone{rotate:-1.5deg}.steps li:nth-child(even) .phone{rotate:1.5deg}
+.steps .phone{transition:rotate .3s,translate .3s}.steps li:hover .phone{rotate:0deg;translate:0 -6px}
+.steps li.in .seal{animation:stampin .5s cubic-bezier(.3,1.6,.5,1) calc(var(--i,0) * 80ms + .3s) backwards}
+@keyframes stampin{from{transform:scale(2.2) rotate(-12deg);opacity:0}}
+.roll{position:fixed;left:0;top:17px;width:100%;height:0;z-index:30;pointer-events:none}
+.roll i{position:absolute;left:0;top:-2px;height:4px;width:0;background:var(--kin);border-radius:0 3px 3px 0;box-shadow:0 1px 0 var(--sumi)}
+.roll img{position:absolute;left:0;top:-17px;width:34px;height:34px;transform-origin:50% 54%;will-change:transform}
+.roll.abs{position:absolute;transition:top .12s linear}
+.mark{position:absolute;left:0;width:2px;opacity:0;pointer-events:none}
+/* 「視差効果を減らす」の設定では、大きく動かさず、ふわっと出すだけにする */
+@media (prefers-reduced-motion:reduce){
+:root .rv{transform:none}
+:root .stage{translate:-50% 0}:root .sp.d,:root .sp.o,:root .sp.boss{translate:none;animation-name:fade}
+:root .hero h1{translate:none;scale:none}:root .hero h1 img{animation-name:fade}
+:root .card.in .no,:root .steps li.in .seal{animation:none}
+}
+@keyframes fade{from{opacity:0}}
+</style>
+<div class="roll" aria-hidden="true"><i></i><img src="img/chara/c1-ko.png" alt="" width="300" height="300"></div>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:var(--ur);color:var(--washi);border-bottom:3px solid var(--shu)}
+.top .wrap{display:flex;align-items:center;gap:14px;padding:8px max(4vw,16px)}
+.top .home{flex:none}.top .home img{height:30px;width:auto}
+.top nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
+.top nav a{flex:none;text-decoration:none;font-weight:700;font-size:15px;padding:10px 10px;border-radius:8px}
+.top nav a:hover{background:var(--ur2);color:var(--kin)}
+.sns-i{display:flex;gap:6px;flex:none}
+.sns-i a{width:40px;height:40px;display:grid;place-items:center;border-radius:50%;background:var(--ur2);color:var(--washi)}
+.sns-i a.off{opacity:.35;pointer-events:none}
+.sns-i svg{width:22px;height:22px}
+@media(max-width:720px){.top{position:relative}.top .wrap{flex-wrap:wrap;row-gap:0}.top nav{order:3;flex-basis:100%;margin:0 -10px}.top .sns-i{margin-left:auto}}
+</style>
+<header class="top">
+  <div class="wrap">
+    <a class="home" href="#top" aria-label="だるま大合戦 公式サイトのはじめへ"><img src="img/logo.png" alt="だるま大合戦" width="1266" height="231"></a>
+    <nav aria-label="ページ内の案内">
+      <a href="#games">ゲーム</a><a href="#story">あらすじ</a><a href="#chara">キャラクター</a><a href="#howto">遊び方</a><a href="#news">お知らせ</a><a href="#more">これから</a>
+    </nav>
+    <div class="sns-i">
+      <a data-link="instagram" href="#sns" aria-label="Instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg></a>
+      <a data-link="threads" href="#sns" aria-label="Threads" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M16.5 11.2c-.6-2.6-2.4-3.7-4.5-3.7-2.6 0-4.4 1.8-4.4 4.5s1.8 4.5 4.5 4.5c2 0 3.3-1.2 3.3-2.7 0-1.7-1.6-2.4-3.4-2.4-1.4 0-2.4.6-2.4 1.6"/><path d="M12 21c-5.2 0-8.5-3.6-8.5-9S6.8 3 12 3c4.3 0 7.2 2.3 8.1 6"/><path d="M15.3 13.4c3.2.7 4.8 2.2 4.4 4.3"/></svg></a>
+    </div>
+  </div>
+</header>
+
+<style>
+.hero{position:relative;height:clamp(600px,90vh,860px);height:clamp(600px,90svh,860px);container-type:size;display:grid;align-content:start;justify-items:center;text-align:center;padding:clamp(36px,7vh,80px) 16px 0;overflow:hidden;background:#a8c9dc;isolation:isolate}
+/* 景色と人物：景色ごとゆっくり下へ（奥行き）、だるまは右へ・鬼は左へ進む。--p はスクロールの進み 0〜1 */
+.stage{position:absolute;left:50%;bottom:0;z-index:-1;translate:-50% calc(var(--p,0) * 16%)}
+.stage.w{width:max(100cqw,calc(100cqh * 2000 / 950));aspect-ratio:2000/950}
+.stage.t{display:none;width:max(100cqw,calc(100cqh * 1000 / 1375));aspect-ratio:1000/1375}
+@media(max-width:700px){.stage.w{display:none}.stage.t{display:block}}
+.stage .bg{position:absolute;inset:0;width:100%;height:100%}
+.sp{position:absolute;display:block;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sp img{width:100%;height:auto;transform-origin:50% 94%;animation:yura 2.2s ease-in-out calc(var(--i,0) * -.43s) infinite alternate}
+.sp.o img{animation-name:bob;animation-duration:.9s}
+.sp.d{translate:calc(var(--p,0) * 6cqw) 0;animation:inL 1s cubic-bezier(.2,.8,.3,1.15) calc(.2s + var(--i,0) * .07s) backwards}
+.sp.o{translate:calc(var(--p,0) * -6cqw) 0;animation:inR 1s cubic-bezier(.2,.8,.3,1.15) calc(.2s + var(--i,0) * .07s) backwards}
+.sp.boss{cursor:default;opacity:calc(.42 + var(--p,0) * .45);translate:0 calc(var(--p,0) * -14%);animation:rise 1.8s ease-out .5s backwards}
+.sp.boss img{animation:none}
+.sp.hop img{animation:jump .7s ease-out}
+@keyframes yura{from{rotate:-4deg}to{rotate:4deg}}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -3%}}
+@keyframes inL{from{transform:translateX(-45cqw)}to{transform:none}}
+@keyframes inR{from{transform:translateX(45cqw)}to{transform:none}}
+@keyframes rise{from{transform:translateY(25%);opacity:0}}
+@keyframes jump{0%{translate:0 0;rotate:0deg}35%{translate:0 -40%;rotate:-14deg}65%{translate:0 0;rotate:10deg}82%{rotate:-5deg}100%{translate:0 0;rotate:0deg}}
+.hero h1{width:min(92vw,760px);translate:0 calc(var(--p,0) * 70px);scale:calc(1 - var(--p,0) * .1)}
+.hero h1 img{width:100%;height:auto;animation:don .9s cubic-bezier(.3,1.6,.5,1) backwards}
+@keyframes don{from{transform:translateY(-60px) scale(1.25);opacity:0}}
+.hero .tag,.hero .lead,.hero .cta{animation:up .7s ease-out backwards}
+.hero .tag{animation-delay:.45s}.hero .lead{animation-delay:.6s}.hero .cta{animation-delay:.75s}
+@keyframes up{from{transform:translateY(16px);opacity:0}}
+.tag{display:inline-block;margin:14px 0 0;padding:6px 22px;border-radius:999px;background:var(--sumi);color:var(--washi2);font:900 clamp(15px,2.2vw,19px)/1.4 "Zen Maru Gothic",sans-serif;letter-spacing:.3em;text-indent:.3em}
+.lead{margin:16px 0 0;font:900 clamp(17px,2.4vw,22px)/1.6 "Zen Maru Gothic",sans-serif;color:var(--sumi);text-shadow:0 0 6px var(--washi2),0 0 3px var(--washi2),0 0 12px rgba(246,238,219,.9);max-width:26em}
+.cta{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:22px}
+.cta .btn small{font-weight:700;font-size:13px;opacity:.85}
+</style>
+<section class="hero" id="top">
+  <div class="stage w" role="img" aria-label="だるまの仲間たちと鬼の軍勢が、野原で向かい合う合戦の絵。空には鬼の王・黒鉄の影。">
+    <img class="bg" src="img/hero/w-bg.jpg" alt="" width="1920" height="912">
+    <span class="sp boss" style="left:64.55%;top:26.74%;width:22.2%"><img src="img/hero/w-boss.png" alt="" width="444" height="450"></span>
+    <span class="sp o" style="left:55.2%;top:71.58%;width:6.9%;--i:0"><img src="img/hero/w-4-koni.png" alt="" width="138" height="205"></span>
+    <span class="sp d" style="left:17.05%;top:75.05%;width:10.85%;--i:1"><img src="img/hero/w-1-yumi.png" alt="" width="217" height="172"></span>
+    <span class="sp d" style="left:23.75%;top:74.32%;width:15.65%;--i:2"><img src="img/hero/w-2-yari.png" alt="" width="313" height="179"></span>
+    <span class="sp d" style="left:38.55%;top:72.95%;width:8.4%;--i:3"><img src="img/hero/w-3-ko.png" alt="" width="168" height="192"></span>
+    <span class="sp o" style="left:76.15%;top:69.16%;width:7.7%;--i:4"><img src="img/hero/w-6-kasa.png" alt="" width="154" height="228"></span>
+    <span class="sp o" style="left:60.4%;top:55.68%;width:14.15%;--i:5"><img src="img/hero/w-5-aka.png" alt="" width="283" height="357"></span>
+    <span class="sp d" style="left:2.4%;top:55.16%;width:16.55%;--i:6"><img src="img/hero/w-0-oo.png" alt="" width="331" height="361"></span>
+    <span class="sp o" style="left:78.65%;top:35.16%;width:21.45%;--i:7"><img src="img/hero/w-7-ooni.png" alt="" width="429" height="552"></span>
+  </div>
+  <div class="stage t" role="img" aria-label="だるまの仲間たちと鬼の軍勢が、野原で向かい合う合戦の絵。空には鬼の王・黒鉄の影。">
+    <img class="bg" src="img/hero/t-bg.jpg" alt="" width="1000" height="1375">
+    <span class="sp boss" style="left:37.0%;top:28.58%;width:57.6%"><img src="img/hero/t-boss.png" alt="" width="576" height="583"></span>
+    <span class="sp d" style="left:40.3%;top:76.07%;width:20.6%;--i:0"><img src="img/hero/t-1-ko.png" alt="" width="206" height="239"></span>
+    <span class="sp o" style="left:59.8%;top:62.84%;width:33.2%;--i:1"><img src="img/hero/t-2-aka.png" alt="" width="332" height="421"></span>
+    <span class="sp d" style="left:3.8%;top:65.16%;width:35.2%;--i:2"><img src="img/hero/t-0-oo.png" alt="" width="352" height="389"></span>
+  </div>
+  <h1><img src="img/logo.png" alt="だるま大合戦" width="1266" height="231"></h1>
+  <p class="tag">公式サイト</p>
+  <p class="lead">だるまの「ころ丸」が、<br>仲間をくり出して敵の陣に挑む。<br>iPhoneで遊べる、和風の合戦ゲームです。</p>
+  <div class="cta">
+    <a class="btn" data-link="app1" href="#games" target="_blank" rel="noopener">「だるま大合戦」<small>App Store</small></a>
+    <a class="btn kin" data-link="app2" href="#games" target="_blank" rel="noopener">「だるま大合戦2」<small>App Store</small></a>
+  </div>
+</section>
+
+<style>
+.games{background:var(--washi)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,28px)}
+@media(max-width:1000px){.cards{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:660px){.cards{grid-template-columns:minmax(0,1fr)}}
+.card{display:flex;flex-direction:column;background:var(--washi2);border:3px solid var(--sumi);border-radius:22px;overflow:hidden;box-shadow:0 6px 0 var(--sumi)}
+.card .pic{position:relative;aspect-ratio:15/8;border-bottom:3px solid var(--sumi);background:var(--ur)}
+.card .pic img{width:100%;height:100%;object-fit:cover}
+.no{position:absolute;left:14px;top:12px;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:var(--shu);color:#fff;font:400 28px/1 var(--d);border:3px solid var(--sumi);box-shadow:0 3px 0 var(--sumi)}
+.card .body{display:flex;flex-direction:column;gap:12px;padding:20px clamp(16px,2vw,24px) 24px;flex:1}
+.card h3{font-size:clamp(26px,2.6vw,32px)}
+.card h3 b{font-weight:400;color:var(--shu)}
+.sub{align-self:flex-start;padding:3px 14px;border-radius:999px;background:var(--sumi);color:var(--washi2);font-weight:900;font-size:14px;letter-spacing:.12em}
+.card p{margin:0}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:4px 0 0;border-block:2px dashed rgba(35,26,23,.35);padding:10px 0}
+.facts div{text-align:center}
+.facts dd{margin:0;font:400 clamp(24px,2.6vw,30px)/1.1 var(--d);color:var(--shu)}
+.facts dt{font-size:13px;font-weight:700}
+.meta{font-size:14px;color:#5a4b42}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:6px}
+.acts .btn{flex:1 1 auto}
+.soon .pic{background:radial-gradient(circle at 68% 34%,#4a3328,#1b1311 64%)}
+.soon .pic::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 31px,rgba(230,182,90,.10) 31px 33px),repeating-linear-gradient(90deg,transparent 0 31px,rgba(230,182,90,.10) 31px 33px)}
+.card .pic img.sil{position:absolute;left:50%;bottom:6%;height:78%;width:auto;transform:translateX(-50%);filter:brightness(.2) drop-shadow(2px 0 0 #e6b65a) drop-shadow(-2px 0 0 #e6b65a) drop-shadow(0 2px 0 #e6b65a) drop-shadow(0 -2px 0 #e6b65a) drop-shadow(0 0 14px rgba(230,182,90,.5))}
+.soon .q{position:absolute;right:14%;top:12%;font:400 clamp(44px,6vw,64px)/1 var(--d);color:var(--kin)}
+.stamp{position:absolute;right:12px;bottom:14px;padding:6px 12px;border:3px solid var(--shu);color:var(--shu);background:rgba(246,238,219,.92);font:400 18px/1 var(--d);letter-spacing:.06em;transform:rotate(-6deg);border-radius:6px}
+.soon .facts dd{color:var(--sumi)}
+</style>
+<section class="band games" id="games">
+  <div class="wrap">
+    <h2 class="sec-h">あそべるゲーム</h2>
+    <p class="sec-l">どちらも iPhone の無料アプリです。1から順に遊ぶと物語がつながりますが、2から遊んでも楽しめます。</p>
+    <div class="cards">
+      <article class="card">
+        <div class="pic"><img src="img/card1.jpg" alt="夕焼けの鬼ヶ城の前で、だるまと鬼がにらみ合う。空には黒鉄の大きな影。" loading="lazy" width="1200" height="640"><span class="no">1</span></div>
+        <div class="body">
+          <h3>だるま大合戦</h3>
+          <span class="sub">片目のだるまと鬼の王</span>
+          <p>山のふもとの達磨寺に、鬼の軍勢が下りてきた。片目の小さなだるま「ころ丸」が、仲間を率いて鬼の山へ。鬼の側から遊ぶ「黒鉄モード」で、物語のもう半分が見えてきます。</p>
+          <dl class="facts"><div><dd data-n="31">31</dd><dt>合戦場</dt></div><div><dd data-n="33">33</dd><dt>仲間</dt></div><div><dd data-n="8">8</dd><dt>屋台あそび</dt></div></dl>
+          <p class="meta">iPhone ／ 無料（アプリ内課金あり）</p>
+          <div class="acts"><a class="btn" data-link="app1" href="#games" target="_blank" rel="noopener">App Store で見る</a><a class="btn ghost" href="support.html">サポート</a></div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="pic"><img src="img/card2.jpg" alt="ひまわりの咲く絵本の野原で、ころ丸・リスだるま・クマだるまが、てんとう虫やカブトムシと向かい合う。うしろに大きなかかし。" loading="lazy" width="1200" height="640"><span class="no">2</span></div>
+        <div class="body">
+          <h3>だるま大合戦<b>2</b></h3>
+          <span class="sub">絵本のなかの大ぼうけん</span>
+          <p>机の上の絵本に吸いこまれた、ころ丸。命を吹きこまれた虫や草花が暴れる野原を、おたすけだるまが描いて送ってくれる仲間と進みます。かかしの目線で遊ぶ「かかしモード」も。</p>
+          <dl class="facts"><div><dd data-n="32">32</dd><dt>合戦場</dt></div><div><dd data-n="33">33</dd><dt>仲間</dt></div><div><dd data-n="8">8</dd><dt>ゆめあそび</dt></div></dl>
+          <p class="meta">iPhone ／ 無料（アプリ内課金あり）</p>
+          <div class="acts"><a class="btn kin" data-link="app2" href="#games" target="_blank" rel="noopener">App Store で見る</a><a class="btn ghost" href="../daruma2-support/">サポート</a></div>
+        </div>
+      </article>
+      <article class="card soon">
+        <div class="pic"><img class="sil" src="img/chara/c2-ko.png" alt="" loading="lazy" width="300" height="300"><span class="q" aria-hidden="true">？</span><span class="no">3</span><span class="stamp">COMING SOON</span></div>
+        <div class="body">
+          <h3>だるま大合戦<b>3</b></h3>
+          <span class="sub">ただいま制作中</span>
+          <p>次の舞台は、みらいの街。ころ丸たちの、新しい合戦がはじまります。くわしいことは、このサイトと Instagram・Threads でお知らせします。</p>
+          <dl class="facts"><div><dd>みらい</dd><dt>舞台</dt></div><div><dd>？</dd><dt>仲間</dt></div><div><dd>準備中</dd><dt>配信</dt></div></dl>
+          <p class="meta">iPhone ／ 配信予定</p>
+          <div class="acts"><a class="btn ghost" href="#sns">お知らせを受け取る</a></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+.story{background:var(--ur);color:var(--washi)}
+.story .sec-l{color:#d9ccb6}
+.tales{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+@media(max-width:800px){.tales{grid-template-columns:minmax(0,1fr)}}
+.tale{background:var(--ur2);border-radius:22px;padding:clamp(20px,3vw,32px);border:2px solid #4a372f}
+.tale header{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.tale header img{width:86px;height:86px;flex:none;background:var(--washi2);border-radius:50%;border:3px solid var(--kin)}
+.tale small{display:block;color:var(--kin);font-weight:900;font-size:14px}
+.tale h3{font-size:clamp(22px,2.4vw,28px)}
+.tale p{margin:0 0 12px;max-width:40em}
+.say{margin:18px 0 0;background:var(--washi2);color:var(--sumi);border:3px solid var(--sumi);border-radius:14px;padding:22px 18px 14px;position:relative;font-weight:900;font-size:17px}
+.say cite{position:absolute;left:14px;top:-15px;font-style:normal;background:var(--shu);color:#fff;border:3px solid var(--sumi);border-radius:999px;padding:1px 14px;font-size:14px}
+</style>
+<section class="band story" id="story">
+  <div class="wrap">
+    <h2 class="sec-h">あらすじ</h2>
+    <p class="sec-l">願いをこめて片目を描かれた、だるまたち。願いがかなうと、もう片方の目が描かれます。</p>
+    <div class="tales">
+      <article class="tale">
+        <header><img src="img/chara/c1-ko.png" alt="片目のころ丸" loading="lazy" width="300" height="300"><div><small>だるま大合戦</small><h3>片目のだるまと鬼の王</h3></div></header>
+        <p>山のふもとの達磨寺には、願いをこめて片目を描かれた、だるまたちが暮らしていました。ある日、山の上から鬼の軍勢が下りてきます。</p>
+        <p>まだ片方の目しか描かれていない、小さなだるま「ころ丸」。その願いは「この村を守ること」。福然和尚に送り出され、ころ丸は仲間のだるまたちを率いて、雪の峠をこえ、鬼の山へ出陣します。</p>
+        <p>鬼たちを率いるのは、山頂の御殿にいる鬼の王「黒鉄（くろがね）」。人の願いを憎むという黒鉄に、いったい何があったのでしょうか。</p>
+        <blockquote class="say"><cite>ころ丸</cite>転んでも起きる。それが、だるまだ！</blockquote>
+      </article>
+      <article class="tale">
+        <header><img src="img/chara/c2-ko.png" alt="両目になったころ丸" loading="lazy" width="300" height="300"><div><small>だるま大合戦2</small><h3>絵本のなかの大ぼうけん</h3></div></header>
+        <p>願いがかなって、両目になったころ丸。おたすけだるまの家で、風でひらいた机の上の絵本にそっとふれると――気がつけば、色えんぴつで描いたような、ふしぎな野原にいました。</p>
+        <p>絵本の中では、てんとう虫やカブトムシ、どんぐりたちが、なぜか命を吹きこまれて暴れています。絵本の外からは、おたすけだるまが大きな筆で、リスだるまやクマだるまを描いて送ってくれます。</p>
+        <p>虫たちがやってくるのは、遠くの丘に立つ「かかし」のほう。ころ丸は、かかしに会って話をするために、ページをめくるように進んでいきます。</p>
+        <blockquote class="say"><cite>おたすけだるま</cite>ぼくが絵本の中に、仲間を描いて送るよ！</blockquote>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+.chara{background:var(--shu);color:#fff}
+.chara .sec-h{color:var(--washi2)}
+.chara .sec-l{color:#fde9df}
+.chara h3{font-size:clamp(22px,2.6vw,28px);margin:8px 0 16px;color:var(--washi2)}
+.chara h3 span{font:900 15px "Zen Maru Gothic",sans-serif;margin-left:10px;color:#fde9df}
+/* 12枚ずつ：6列×2・4列×3・3列×4・2列×6 のどれでも、すきまなく並ぶ */
+.grid{list-style:none;margin:0 0 36px;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+@media(max-width:1100px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:760px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.grid li{background:var(--washi2);color:var(--sumi);border:3px solid var(--sumi);border-radius:18px;padding:10px 14px 14px;box-shadow:0 4px 0 var(--shu2)}
+.grid li.teki{background:#e3d3bd}
+.grid li.nazo{background:var(--ur2);color:var(--washi);border-style:dashed;border-color:var(--kin);box-shadow:none}
+.grid li.nazo i{color:var(--kin)}
+.grid img{width:100%;max-width:150px;height:auto;aspect-ratio:1;margin:0 auto 4px}
+.grid b{display:block;font:400 18px/1.3 var(--d)}
+.grid i{font-style:normal;font-size:12.5px;font-weight:900;color:var(--shu2)}
+.grid p{margin:4px 0 0;font-size:14px;line-height:1.6}
+</style>
+<section class="band chara" id="chara">
+  <div class="wrap">
+    <h2 class="sec-h">キャラクター</h2>
+    <p class="sec-l">合戦にくり出す仲間と、立ちはだかる相手たち。ここにいるのは、ほんの一部です。ほかの仲間には、おみくじや合戦の中で出会えます。</p>
+    <h3>だるま大合戦<span>だるまと鬼</span></h3>
+    <ul class="grid">
+      <li><img src="img/chara/c1-ko.png" alt="" loading="lazy" width="300" height="300"><i>主人公</i><b>ころ丸</b><p>寺の片目だるま。小だるまたちの先頭に立って、ころころ転がっていく。</p></li>
+      <li><img src="img/chara/c1-osho.png" alt="" loading="lazy" width="300" height="300"><i>達磨寺</i><b>福然和尚</b><p>達磨寺の和尚。願いがかなったら、ころ丸にもう片方の目を描くと約束する。</p></li>
+      <li><img src="img/chara/c1-ishi.png" alt="" loading="lazy" width="300" height="300"><i>仲間</i><b>石だるま</b><p>石でできた壁役。鬼の前に立ちはだかる。</p></li>
+      <li><img src="img/chara/c1-yari.png" alt="" loading="lazy" width="300" height="300"><i>仲間</i><b>槍だるま</b><p>長い槍で、前にいる鬼をまとめて突く。</p></li>
+      <li><img src="img/chara/c1-yumi.png" alt="" loading="lazy" width="300" height="300"><i>仲間</i><b>弓だるま</b><p>遠くから矢で射抜く。近づかれると弱い。</p></li>
+      <li><img src="img/chara/c1-oo.png" alt="" loading="lazy" width="300" height="300"><i>仲間</i><b>大だるま</b><p>寺の切り札。地面ごと鬼をなぎ倒す。</p></li>
+      <li><img src="img/chara/c1-ryu.png" alt="" loading="lazy" width="300" height="300"><i>仲間</i><b>龍だるま</b><p>遠くまで炎を吐き、鬼の群れをまとめて焼く。</p></li>
+      <li class="teki"><img src="img/chara/c1-koni.png" alt="" loading="lazy" width="300" height="300"><i>鬼</i><b>小鬼</b><p>安くて数で押せる、鬼の兵の基本。</p></li>
+      <li class="teki"><img src="img/chara/c1-aka.png" alt="" loading="lazy" width="300" height="300"><i>鬼</i><b>赤鬼</b><p>金棒で、前にいるだるまをまとめてなぎ払う。</p></li>
+      <li class="teki"><img src="img/chara/c1-tengu.png" alt="" loading="lazy" width="300" height="300"><i>妖怪</i><b>天狗</b><p>羽団扇の風で、だるまをまとめて吹き飛ばす。</p></li>
+      <li class="teki"><img src="img/chara/c1-kurogane.png" alt="" loading="lazy" width="300" height="300"><i>鬼の王</i><b>黒鉄</b><p>山頂の御殿にいる、鬼の王。人の願いを憎んでいるというが……。</p></li>
+      <li class="nazo"><img src="img/chara/c1-hidden.png" alt="まだ見ぬ仲間の影" loading="lazy" width="300" height="300"><i>おみくじで</i><b>？？？</b><p>仲間は、だるまと鬼をあわせて33。まだ見ぬ仲間は、おみくじを引いて見つけよう。</p></li>
+    </ul>
+    <h3>だるま大合戦2<span>絵本の仲間と虫たち</span></h3>
+    <ul class="grid">
+      <li><img src="img/chara/c2-ko.png" alt="" loading="lazy" width="300" height="300"><i>主人公</i><b>ころ丸</b><p>達磨寺の両目のだるま。絵本の中に吸いこまれてしまった。</p></li>
+      <li><img src="img/chara/c2-otasuke.png" alt="" loading="lazy" width="300" height="300"><i>絵本の外から</i><b>おたすけだるま</b><p>空から話しかけ、大きな筆で仲間を描いて送ってくれる。</p></li>
+      <li><img src="img/chara/c2-ishi.png" alt="" loading="lazy" width="300" height="300"><i>仲間</i><b>リスだるま</b><p>最初に描いてもらった仲間。ふさふさのしっぽで「ぽふっ」とはたく壁役。</p></li>
+      <li><img src="img/chara/c2-yari.png" alt="" loading="lazy" width="300" height="300"><i>仲間</i><b>ハリネズミだるま</b><p>せなかの針を逆立てて飛ばし、前の敵をまとめてちくちく。</p></li>
+      <li><img src="img/chara/c2-yumi.png" alt="" loading="lazy" width="300" height="300"><i>仲間</i><b>フクロウだるま</b><p>夜でも目がきく。遠くまで羽根を飛ばす。</p></li>
+      <li><img src="img/chara/c2-oo.png" alt="" loading="lazy" width="300" height="300"><i>仲間</i><b>クマだるま</b><p>力もちの切り札。大きなピコピコハンマーで、地面ごとなぎ倒す。</p></li>
+      <li class="teki"><img src="img/chara/c2-koni.png" alt="" loading="lazy" width="300" height="300"><i>虫</i><b>てんとう虫</b><p>いたずら好き。数でだるまを押しつぶす。</p></li>
+      <li class="teki"><img src="img/chara/c2-kasa.png" alt="" loading="lazy" width="300" height="300"><i>虫</i><b>ダンゴムシ</b><p>まるくなったかたい背中で、通せんぼ。「ここは通さないよ」が口ぐせ。</p></li>
+      <li class="teki"><img src="img/chara/c2-ao.png" alt="" loading="lazy" width="300" height="300"><i>木の実</i><b>どんぐり坊や</b><p>遠くから、だるまの頭にどんぐりを投げつける、いたずらっ子。</p></li>
+      <li class="teki"><img src="img/chara/c2-aka.png" alt="" loading="lazy" width="300" height="300"><i>虫</i><b>カブトムシ</b><p>いばりんぼうの力じまん。大きな角で、まとめてすくい投げる。</p></li>
+      <li class="teki"><img src="img/chara/c2-kurogane.png" alt="" loading="lazy" width="300" height="300"><i>なぞの相手</i><b>かかし</b><p>畑に立つ、ふしぎなかかし。自分の名前を、どうしても思い出せない。</p></li>
+      <li class="nazo"><img src="img/chara/c2-hidden.png" alt="まだ見ぬ仲間の影" loading="lazy" width="300" height="300"><i>おみくじの書で</i><b>？？？</b><p>仲間は、だるまとかかし側をあわせて33。どのページから来るかは、引いてのおたのしみ。</p></li>
+    </ul>
+  </div>
+</section>
+
+<style>
+.howto{background:var(--washi2)}
+.steps{list-style:none;margin:0;padding:0 0 8px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2vw,24px)}
+@media(max-width:1000px){.steps{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-16px;padding-inline:16px}.steps li{flex:0 0 min(74vw,290px);scroll-snap-align:start}}
+.phone{position:relative;border:6px solid var(--sumi);border-radius:30px;overflow:hidden;background:var(--sumi);aspect-ratio:390/844;box-shadow:0 8px 0 rgba(35,26,23,.25)}
+.phone img{width:100%;height:100%;object-fit:cover}
+.seal{display:inline-block;background:var(--shu);color:#fff;font:900 15px/1 "Zen Maru Gothic",sans-serif;letter-spacing:.1em;padding:7px 14px;border-radius:999px;border:3px solid var(--sumi);margin:18px 0 8px}
+.steps h3{font-size:21px;margin-bottom:4px}
+.steps p{margin:0;font-size:15px}
+.steps small{display:block;margin-top:6px;color:#6b5a4e;font-size:13px}
+.howto .note{margin:22px 0 0;font-size:14px;color:#5a4b42}
+</style>
+<section class="band howto" id="howto">
+  <div class="wrap">
+    <h2 class="sec-h">遊び方</h2>
+    <p class="sec-l">指1本で遊べます。仲間をくり出して、右はしの敵の陣をこわせば勝ち。</p>
+    <ol class="steps">
+      <li><div class="phone"><img src="img/shots/g1-battle.jpg" alt="合戦の画面。下に仲間の絵が並び、上の合戦場でだるまと鬼が戦っている。" loading="lazy" width="600" height="1298"></div><span class="seal">その一</span><h3>仲間をくり出す</h3><p>画面の下に並ぶ仲間の絵をタップすると、だるまが出陣。出陣に使う「文（もん）」は、時間とともにたまります。</p><small>画面：だるま大合戦</small></li>
+      <li><div class="phone"><img src="img/shots/g2-battle.jpg" alt="ひまわり畑の合戦場で、絵本の仲間たちが虫と戦っている画面。" loading="lazy" width="600" height="1298"></div><span class="seal">その二</span><h3>敵の陣を攻め落とす</h3><p>右はしの敵の陣をこわせば勝ち。太鼓がたまったら打って、敵をまとめて吹き飛ばそう。</p><small>画面：だるま大合戦2</small></li>
+      <li><div class="phone"><img src="img/shots/g1-omikuji.jpg" alt="おみくじを10回引いた結果の画面。中吉や小吉の札が並ぶ。" loading="lazy" width="600" height="1298"></div><span class="seal">その三</span><h3>おみくじで仲間を集める</h3><p>勝つと「みくじ札」がもらえます。おみくじを引けば、新しい仲間や合戦の道具に出会えます。</p><small>画面：だるま大合戦</small></li>
+      <li><div class="phone"><img src="img/shots/g1-kuro.jpg" alt="黒鉄モードの画面。鬼の側から、だるまの陣を攻めている。" loading="lazy" width="600" height="1298"></div><span class="seal">その四</span><h3>相手の目線でもう一度</h3><p>ころ丸の物語を終えると、相手の側から遊ぶ「黒鉄モード」「かかしモード」がひらき、その先に最終決戦が待っています。</p><small>画面：だるま大合戦（黒鉄モード）</small></li>
+    </ol>
+    <p class="note">記録はその iPhone に自動で保存されます。機種変更のときの引き継ぎや、困ったときは、各ゲームのサポートページをごらんください。</p>
+  </div>
+</section>
+
+<style>
+.info{background:var(--ur);color:var(--washi)}
+.info .cols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(28px,5vw,64px)}
+@media(max-width:860px){.info .cols{grid-template-columns:minmax(0,1fr)}}
+.news{list-style:none;margin:0;padding:0;border-top:2px solid #4a372f}
+.news li{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:12px;padding:16px 0;border-bottom:2px solid #4a372f}
+.news time{font:400 15px/1.75 var(--d);color:var(--kin)}
+.news p{margin:0}
+.sns-c{display:grid;gap:14px}
+.sns-c a{display:grid;grid-template-columns:56px minmax(0,1fr) auto;align-items:center;gap:14px;padding:16px 18px;background:var(--washi2);color:var(--sumi);border:3px solid var(--sumi);border-radius:18px;text-decoration:none;box-shadow:0 5px 0 #000}
+.sns-c a{transition:transform .2s}.sns-c a:hover{transform:translateY(-3px)}.sns-c a:hover .ic{animation:yura .35s ease-in-out 2 alternate}
+.sns-c .ic{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:var(--shu);color:#fff}
+.sns-c .ic svg{width:30px;height:30px}
+.sns-c b{font:400 20px/1.2 var(--d)}
+.sns-l{margin:-8px 0 18px;color:#d9ccb6;font-weight:700}
+.sns-c em{font-style:normal;font-weight:900;font-size:14px;padding:6px 12px;border-radius:999px;background:var(--sumi);color:var(--washi2)}
+.sns-c a.off{opacity:.55;pointer-events:none}
+.sns-c a.off em::after{content:"（準備中）"}
+.info h2{font-size:clamp(28px,4vw,40px);margin-bottom:18px}
+.info .tip{margin:16px 0 0;font-size:14px;color:#d9ccb6}
+</style>
+<section class="band info" id="news">
+  <div class="wrap cols">
+    <div>
+      <h2>お知らせ</h2>
+      <ul class="news">
+        <li><time datetime="2026-12-20">2026.12.20</time><p>公式サイトをひらきました。「だるま大合戦」シリーズのお知らせは、ここと Instagram・Threads でお届けします。</p></li>
+        <li><time datetime="2026-12-20">2026.12.20</time><p>「だるま大合戦3」をつくっています。くわしいことは、決まりしだいお知らせします。</p></li>
+        <li><time datetime="2026-12-19">2026.12.19</time><p>「だるま大合戦2 絵本のなかの大ぼうけん」の配信がはじまりました。</p></li>
+        <li><time datetime="2026-11-14">2026.11.14</time><p>「だるま大合戦」の配信がはじまりました。</p></li>
+      </ul>
+    </div>
+    <div id="sns">
+      <h2>最新情報は SNS で</h2>
+      <p class="sns-l">合戦の動画や、キャラクターの絵、アップデートや制作のようす</p>
+      <div class="sns-c">
+        <a data-link="instagram" href="#sns" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg></span><b>Instagram</b><em>フォロー</em></a>
+        <a data-link="threads" href="#sns" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M16.5 11.2c-.6-2.6-2.4-3.7-4.5-3.7-2.6 0-4.4 1.8-4.4 4.5s1.8 4.5 4.5 4.5c2 0 3.3-1.2 3.3-2.7 0-1.7-1.6-2.4-3.4-2.4-1.4 0-2.4.6-2.4 1.6"/><path d="M12 21c-5.2 0-8.5-3.6-8.5-9S6.8 3 12 3c4.3 0 7.2 2.3 8.1 6"/><path d="M15.3 13.4c3.2.7 4.8 2.2 4.4 4.3"/></svg></span><b>Threads</b><em>フォロー</em></a>
+      </div>
+      <p class="tip">アップデートや「だるま大合戦3」の配信日は、いちばん早く SNS でお知らせします。</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.more{background:var(--washi)}
+.doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,24px)}
+@media(max-width:760px){.doors{grid-template-columns:minmax(0,1fr)}}
+.door{position:relative;display:grid;grid-template-columns:96px minmax(0,1fr);align-items:center;gap:14px;padding:18px;border:3px solid var(--sumi);border-radius:20px;background:var(--washi2);color:var(--sumi);text-decoration:none;box-shadow:0 5px 0 var(--sumi)}
+.door img{width:96px;height:96px;background:#efe2c8;border-radius:16px}
+.door b{display:block;font:400 21px/1.3 var(--d)}
+.door span{font-size:14px}
+.door.soon{box-shadow:none;border-style:dashed;background:transparent}
+.door.soon img{filter:grayscale(.85);opacity:.7}
+.door.soon::after{content:"準備中";position:absolute;right:12px;top:-14px;background:var(--sumi);color:var(--washi2);font-weight:900;font-size:13px;padding:3px 12px;border-radius:999px}
+</style>
+<section class="band more" id="more">
+  <div class="wrap">
+    <h2 class="sec-h">これからのおたのしみ</h2>
+    <p class="sec-l">ゲームの外でも、だるまたちに会えるように準備しています。できあがったら、ここから入れるようになります。</p>
+    <div class="doors">
+      <a class="door soon" aria-disabled="true"><img src="img/chara/c1-ko.png" alt="" loading="lazy" width="300" height="300"><div><b>LINEスタンプ</b><span>ころ丸たちのスタンプ</span></div></a>
+      <a class="door soon" aria-disabled="true"><img src="img/chara/c2-oo.png" alt="" loading="lazy" width="300" height="300"><div><b>グッズ</b><span>どんなグッズになるかは……？</span></div></a>
+      <a class="door soon" aria-disabled="true"><img src="img/chara/c2-otasuke.png" alt="" loading="lazy" width="300" height="300"><div><b>絵本</b><span>だるま大合戦の絵本</span></div></a>
+    </div>
+  </div>
+</section>
+
+<style>
+.foot{background:#120c0b;color:#d9ccb6;font-size:14px}
+.foot .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:start}
+@media(max-width:760px){.foot .wrap{grid-template-columns:minmax(0,1fr)}}
+.foot img{height:36px;width:auto;margin-bottom:10px}
+.foot nav{display:grid;grid-template-columns:repeat(2,minmax(0,auto));gap:6px 28px}
+.foot nav div b{display:block;color:var(--kin);font-weight:900;margin-bottom:2px}
+.foot nav a{display:block;padding:5px 0;text-decoration:none}
+.foot nav a:hover{color:var(--washi2);text-decoration:underline}
+.foot p{margin:4px 0}
+</style>
+<footer class="band foot">
+  <div class="wrap">
+    <div>
+      <img src="img/logo.png" alt="だるま大合戦" width="1266" height="231" loading="lazy">
+      <p>© 2026 だるま大合戦</p>
+      <p>iPhone、App Store は、Apple Inc. の商標です。</p>
+    </div>
+    <nav aria-label="サポート">
+      <div><b>だるま大合戦</b><a href="support.html">サポート・お問い合わせ</a><a href="privacy.html">プライバシーポリシー</a></div>
+      <div><b>だるま大合戦2</b><a href="../daruma2-support/">サポート・お問い合わせ</a><a href="../daruma2-support/privacy.html">プライバシーポリシー</a></div>
+    </nav>
+  </div>
+</footer>
+
+<script>
+{
+  /* ▼ ここだけ書きかえれば、ボタンのリンク先がすべて変わります。
+       URL が決まったら '' の中に貼りつけてください。空のままのボタンは「準備中」と出ます。 */
+  const LINKS = {
+    app1: 'https://apps.apple.com/jp/app/%E3%81%A0%E3%82%8B%E3%81%BE%E5%A4%A7%E5%90%88%E6%88%A6/id6832561680',    // 「だるま大合戦」の App Store のページ
+    app2: 'https://apps.apple.com/jp/app/%E3%81%A0%E3%82%8B%E3%81%BE%E5%A4%A7%E5%90%88%E6%88%A62/id6838283678',  // 「だるま大合戦2」の App Store のページ
+    instagram: 'https://www.instagram.com/darumadaigassen/',  // Instagram のプロフィール
+    threads: 'https://www.threads.com/@darumadaigassen',      // Threads のプロフィール
+  };
+  /* ▲ ここまで */
+  for (const a of document.querySelectorAll('[data-link]')) {
+    const url = LINKS[a.dataset.link];
+    if (url) a.href = url;
+    else { a.removeAttribute('href'); a.classList.add('off'); a.setAttribute('aria-disabled', 'true'); }
+  }
+
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clamp = v => Math.min(1, Math.max(0, v));
+
+  /* 数字が 0 から数え上がる */
+  const count = el => el.querySelectorAll('[data-n]').forEach(d => {
+    const n = +d.dataset.n, t0 = performance.now();
+    const f = t => { const k = Math.min(1, (t - t0) / 900); d.textContent = Math.round(n * (1 - (1 - k) ** 3)); if (k < 1) requestAnimationFrame(f); };
+    requestAnimationFrame(f);
+  });
+
+  /* スクロールで出てくる。画面に入ったかどうかは、実際に見えている画面で判定する
+     （スマホのアプリの中で、外側がスクロールする場合も同じように動く） */
+  const groups = [['.sec-h', 'hanko'], ['.info h2', 'hanko'], ['.sec-l', ''], ['.sns-l', ''], ['.card', ''], ['.tale:nth-child(odd)', 'fromL'], ['.tale:nth-child(even)', 'fromR'], ['.say', 'pop'], ['.chara h3', ''], ['.grid li', 'pop'], ['.steps li', ''], ['.howto .note', ''], ['.news li', 'fromL'], ['.sns-c a', 'fromR'], ['.tip', ''], ['.door', 'pop']];
+  const rvs = [];
+  for (const [sel, k] of groups) document.querySelectorAll(sel).forEach(el => {
+    el.style.setProperty('--i', Math.min([...el.parentElement.children].indexOf(el), 8));
+    el.classList.add('rv'); if (k) el.classList.add(k); rvs.push(el);
+  });
+  const show = el => { el.classList.add('in'); count(el); };
+  if ('IntersectionObserver' in window) {
+    let heard = false;
+    const io = new IntersectionObserver(es => {
+      heard = true;
+      for (const e of es) if (e.isIntersecting) { show(e.target); io.unobserve(e.target); }
+    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.08 });
+    rvs.forEach(el => io.observe(el));
+    setTimeout(() => { if (!heard) rvs.forEach(show); }, 2500);   // 判定がとどかない環境では、全部見せる
+  } else rvs.forEach(show);
+
+  /* さわると跳ねる（合戦の絵の仲間・キャラクターの札） */
+  document.addEventListener('click', e => {
+    const t = e.target.closest('.sp:not(.boss), .grid li'); if (!t) return;
+    t.classList.remove('hop'); void t.offsetWidth; t.classList.add('hop');
+  });
+  document.addEventListener('animationend', e => { if (e.animationName === 'jump') e.target.closest('.hop')?.classList.remove('hop'); });
+
+  /* スクロールに合わせて：合戦の絵が動き、ころ丸が画面の上を転がる。止まると起き上がりこぼしのように起きる */
+  const hero = document.getElementById('top'), bar = document.querySelector('.top');
+  const roll = document.querySelector('.roll'), ri = roll.querySelector('img'), rt = roll.querySelector('i');
+  const D = 34, docH = () => document.documentElement.scrollHeight;
+  let x = 0, base = 0, off = 0, vel = 0, idle = 0, spring = false, ticking = false, lastP = -1;
+  /* このページが外側の画面に高さいっぱいで埋めこまれ、外側がスクロールするときは、
+     見えている範囲（viewTop・viewH）を IntersectionObserver で調べる */
+  let outer = false, viewTop = 0, viewH = innerHeight;
+  const isOuter = () => docH() - innerHeight < 8;
+  const put = () => { ri.style.transform = `translateX(${x}px) rotate(${base + off}deg)`; };
+  const frame = () => {
+    ticking = false;
+    const r = hero.getBoundingClientRect(), hp = clamp(((outer ? viewTop : 0) - r.top) / r.height);
+    if (!reduce && hp !== lastP) { hero.style.setProperty('--p', hp.toFixed(3)); lastP = hp; }
+    let p, top;
+    if (outer) { p = clamp(viewTop / Math.max(1, docH() - viewH)); top = Math.max(viewTop + 17, bar.offsetTop + bar.offsetHeight - 1); }
+    else { p = clamp(scrollY / Math.max(1, docH() - innerHeight)); top = Math.max(17, bar.getBoundingClientRect().bottom - 1); }
+    x = p * (innerWidth - D); base = x / (Math.PI * D) * 360;
+    roll.style.top = top + 'px'; rt.style.width = (x + D / 2) + 'px'; put();
+  };
+  const settle = () => {
+    const target = Math.round((base + off) / 360) * 360; let last = performance.now(); spring = true;
+    const step = t => {
+      if (!spring) return;
+      const dt = Math.min(0.033, (t - last) / 1000), err = base + off - target; last = t;
+      vel += (-160 * err - 10 * vel) * dt; off += vel * dt;
+      if (Math.abs(err) < 0.3 && Math.abs(vel) < 2) { off = target - base; vel = 0; spring = false; }
+      put(); if (spring) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+  const tick = () => {
+    spring = false; vel = 0;
+    if (!ticking) { ticking = true; requestAnimationFrame(frame); }
+    clearTimeout(idle); idle = setTimeout(settle, 160);
+  };
+  const watchOuter = () => {
+    if (outer || !('IntersectionObserver' in window)) return;
+    outer = true; roll.classList.add('abs');
+    const seen = new Map(), H = docH();
+    const mio = new IntersectionObserver(es => {
+      for (const e of es) {
+        const y0 = +e.target.dataset.y, dy = y0 - e.boundingClientRect.top;
+        if (e.isIntersecting) seen.set(e.target, [e.intersectionRect.top + dy, e.intersectionRect.bottom + dy]); else seen.delete(e.target);
+      }
+      if (!seen.size) return;
+      let a = Infinity, b = 0; for (const [t, u] of seen.values()) { a = Math.min(a, t); b = Math.max(b, u); }
+      viewTop = a; viewH = b - a; tick();
+    }, { threshold: [0, 0.2, 0.4, 0.6, 0.8, 1] });
+    for (let y = 0; y < H - 1; y += 120) {
+      const m = document.createElement('i'); m.className = 'mark'; m.dataset.y = y;
+      m.style.top = y + 'px'; m.style.height = Math.min(120, H - y) + 'px'; document.body.append(m); mio.observe(m);
+    }
+  };
+  addEventListener('scroll', tick, { passive: true });
+  addEventListener('resize', () => { if (isOuter()) watchOuter(); tick(); });
+  addEventListener('load', () => { if (isOuter()) watchOuter(); tick(); });
+  if (isOuter()) watchOuter();
+  frame();
+}
+</script>
+</body>
+</html>
