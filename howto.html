@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>合戦の画面の見かた｜だるま大合戦 公式サイト</title>
+<meta name="description" content="「だるま大合戦」「だるま大合戦2」の合戦の画面で使うボタンと表示を、実際の画面の絵で説明します。賽銭箱・がま口・太鼓・ひとふで・えんぴつなど。">
+<meta name="theme-color" content="#1b1311">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="だるま大合戦 公式サイト">
+<meta property="og:title" content="合戦の画面の見かた｜だるま大合戦">
+<meta property="og:description" content="賽銭箱・太鼓・ひとふでなど、合戦で使うボタンと表示の説明です。">
+<meta property="og:url" content="https://yasu0822.github.io/daruma-support/howto.html">
+<meta property="og:image" content="https://yasu0822.github.io/daruma-support/img/ogp.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="icon" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+/* 公式サイト（index.html）と同じ色：漆・朱・金・和紙・墨 */
+:root{color-scheme:light;--ur:#1b1311;--ur2:#2a1d19;--shu:#d6402b;--kin:#e6b65a;--washi:#f1e7d2;--washi2:#f6eedb;--sumi:#231a17;--d:"Dela Gothic One","Hiragino Sans","Yu Gothic",sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--washi);color:var(--sumi);font:500 16px/1.75 "Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic",sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3,h4{font-family:var(--d);font-weight:400;line-height:1.25;margin:0}
+p{margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:max(4vw,16px)}
+a:focus-visible{outline:3px solid var(--shu);outline-offset:3px}
+.top{background:var(--ur);color:var(--washi);border-bottom:3px solid var(--shu)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-block:10px}
+.home img{height:30px;width:auto}
+.back{font-weight:700;font-size:15px;padding:9px 14px;border-radius:999px;background:var(--ur2);text-decoration:none}
+main{padding-block:clamp(28px,5vw,52px) clamp(48px,7vw,80px)}
+h1{font-size:clamp(28px,5vw,46px)}
+.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:20px 0 0;max-width:560px}
+.tabs a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:8px 10px;border:3px solid var(--sumi);border-radius:16px;background:var(--washi2);font-weight:900;font-size:clamp(14px,3.8vw,17px);line-height:1.3;text-decoration:none;box-shadow:0 4px 0 var(--sumi)}
+.tabs b{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--sumi);color:var(--washi2);font:400 16px/1 var(--d)}
+.tabs a[aria-current]{background:var(--shu);color:#fff;translate:0 3px;box-shadow:0 1px 0 var(--sumi)}
+.tabs a[aria-current] b{background:#fff;color:var(--shu)}
+.js .panel{display:none}.js .panel.on{display:block}
+.panel{padding-top:26px}
+.gname{font-size:24px}.js .gname{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.lead{font-size:17px;max-width:40em}
+.lead b{font-weight:900}
+.cols{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(24px,4vw,48px);margin-top:26px;align-items:start}
+.phone-w{position:sticky;top:20px}
+.phone{position:relative;border:7px solid var(--sumi);border-radius:34px;background:var(--sumi);box-shadow:0 8px 0 rgba(35,26,23,.25)}
+.phone img{width:100%;border-radius:26px}
+.pin{position:absolute;translate:-50% -50%;width:29px;height:29px;border-radius:50%;display:grid;place-items:center;background:var(--washi2);color:var(--sumi);border:2.5px solid var(--sumi);font:400 15px/1 var(--d);text-decoration:none;box-shadow:0 2px 0 rgba(0,0,0,.45);animation:pop .45s cubic-bezier(.3,1.6,.5,1) calc(.15s + var(--i) * .07s) backwards}
+.pin::after{content:"";position:absolute;inset:-7px}
+.pin.main{background:var(--shu);color:#fff;border-color:#fff}
+.pin:hover{scale:1.15}
+.tapnote{text-align:center;font-size:14px;font-weight:700;margin-top:18px;color:#5a4b42}
+.exp h3{font-size:clamp(21px,3vw,26px);margin:0 0 12px}
+.exp .list+h3{margin-top:34px}
+.list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.list li{display:flex;flex-direction:column;background:var(--washi2);border:3px solid var(--sumi);border-radius:18px;padding:14px 16px 16px}
+.list .full{grid-column:1/-1}
+.list h4{display:flex;align-items:center;gap:9px;font-size:19px;margin-bottom:5px}
+.list p{font-size:15.5px;line-height:1.7;margin-bottom:12px}
+.n{flex:none;width:29px;height:29px;border-radius:50%;display:grid;place-items:center;background:var(--sumi);color:var(--washi2);font:400 15px/1 var(--d)}
+.main .n{background:var(--shu);color:#fff}
+.figs{margin-top:auto;display:flex;justify-content:center;gap:clamp(8px,2.4vw,26px);padding:12px 10px;border-radius:12px;background:#1b1311;color:#f1e7d2}
+.g2 .figs{background:#161b36}
+.figs figure{margin:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:5px}
+.figs figure:has(.wide){flex:1;align-items:stretch}
+.figs .wide{width:100%;border-radius:6px}
+.figs figcaption{font-size:13px;line-height:1.45;font-weight:700;text-align:center}
+.pen .figs+.figs{margin-top:10px}
+.pen .two{padding:0;background:none;color:inherit;gap:12px}
+.pen .two figure{justify-content:flex-start}
+.pen .two .wide{border:3px solid var(--sumi);border-radius:12px}
+.pen .two figcaption{text-align:left;font-size:14.5px;font-weight:500;line-height:1.6}
+.pen .two b{font:400 16px/1 var(--d);color:var(--shu)}
+.memo{margin-top:18px;font-size:14.5px;color:#4d3f37;display:grid;gap:6px}
+.hit{animation:hit 1.7s ease-out}
+@keyframes hit{0%,60%{box-shadow:0 0 0 5px var(--kin);background:#fff6d8}100%{box-shadow:0 0 0 0 transparent}}
+@keyframes pop{from{scale:0;opacity:0}}
+.foot{background:#120c0b;color:#d9ccb6;font-size:14px;padding-block:28px}
+.foot .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:10px 22px;border-radius:999px;font-weight:900;font-size:16px;text-decoration:none;border:3px solid #000;background:var(--shu);color:#fff}
+@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}.phone-w{position:static;width:min(100%,340px);margin-inline:auto}}
+@media(max-width:560px){.list{grid-template-columns:minmax(0,1fr)}.pen .two{flex-direction:column}}
+@media(prefers-reduced-motion:reduce){.pin{animation:none}.pin:hover{scale:none}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="home" href="index.html" aria-label="だるま大合戦 公式サイトへ"><img src="img/logo.png" alt="だるま大合戦" width="1266" height="231"></a>
+  <a class="back" href="index.html#howto">公式サイトへ</a>
+</div></header>
+
+<main class="wrap">
+  <h1>合戦の画面の見かた</h1>
+  <div class="tabs" aria-label="どちらのゲームの説明を見るか">
+    <a href="#one"><b>1</b>だるま大合戦</a>
+    <a href="#two"><b>2</b>だるま大合戦2</a>
+  </div>
+  <section class="panel g1" id="one" aria-label="だるま大合戦">
+    <h2 class="gname">だるま大合戦</h2>
+    <p class="lead">くり返すのは、この3つ。<b>仲間を出す</b>・<b>賽銭箱を強化する</b>・<b>太鼓を打つ</b>。右はしの敵の陣をこわせば勝ちです。</p>
+    <div class="cols">
+      <div class="phone-w">
+        <div class="phone"><img src="img/howto/1-screen.jpg" alt="だるま大合戦の合戦の画面。上から、一時停止・追従・はやさのボタン、合戦場、戦場の地図、賽銭箱・文・太鼓、仲間の札が並ぶ。" width="780" height="1453"><a class="pin main" href="#one-1" style="left:5.1%;top:74.1%;--i:0" aria-label="1：仲間の札の説明へ">1</a><a class="pin main" href="#one-2" style="left:5.1%;top:65.2%;--i:1" aria-label="2：賽銭箱の説明へ">2</a><a class="pin main" href="#one-3" style="left:94.9%;top:65.2%;--i:2" aria-label="3：太鼓の説明へ">3</a><a class="pin" href="#one-4" style="left:39.0%;top:68.5%;--i:3" aria-label="4：文（もん）の説明へ">4</a><a class="pin" href="#one-5" style="left:50.0%;top:10.7%;--i:4" aria-label="5：陣の体力の説明へ">5</a><a class="pin" href="#one-6" style="left:67.2%;top:61.9%;--i:5" aria-label="6：戦場の地図の説明へ">6</a><a class="pin" href="#one-7" style="left:68.7%;top:1.7%;--i:6" aria-label="7：追従（ついじゅう）の説明へ">7</a><a class="pin" href="#one-8" style="left:94.9%;top:1.7%;--i:7" aria-label="8：×1（はやさ）の説明へ">8</a><a class="pin" href="#one-9" style="left:5.1%;top:1.7%;--i:8" aria-label="9：一時停止の説明へ">9</a></div>
+        <p class="tapnote">番号をタップすると、説明へ飛びます</p>
+      </div>
+      <div class="exp">
+        <h3>まずは、この3つ</h3>
+        <ol class="list main">
+        <li id="one-1" class="full"><h4><span class="n">1</span>仲間の札</h4><p>タップすると、その仲間が出陣します。右上の数字は、出陣に使う「文（もん）」です。</p><div class="figs"><figure><img src="img/howto/1-card-ready.jpg" alt="" loading="lazy" width="124" height="94"><figcaption>金のふち<br>いま出せる</figcaption></figure><figure><img src="img/howto/1-card-wait.jpg" alt="" loading="lazy" width="124" height="94"><figcaption>かげ<br>もう少し待つ</figcaption></figure><figure><img src="img/howto/1-card-poor.jpg" alt="" loading="lazy" width="124" height="94"><figcaption>うすい色<br>文が足りない</figcaption></figure></div></li>
+        <li id="one-2" class=""><h4><span class="n">2</span>賽銭箱</h4><p>押すと強化できます。文のたまる速さと、ためられる上限が上がります。早めに1回強化しておくと、あとが楽です。</p><div class="figs"><figure><img src="img/howto/1-wallet.jpg" alt="" loading="lazy" width="94" height="66"><figcaption>下の数字が、強化に使う文</figcaption></figure></div></li>
+        <li id="one-3" class=""><h4><span class="n">3</span>太鼓</h4><p>時間がたつと、まわりの金色の輪がのびます。字が「どん！」に変わったら押しどき。敵をまとめて吹き飛ばします。</p><div class="figs"><figure><img src="img/howto/1-taiko.jpg" alt="" loading="lazy" width="66" height="66"><figcaption>ためているところ</figcaption></figure><figure><img src="img/howto/1-taiko-ready.jpg" alt="" loading="lazy" width="66" height="66"><figcaption>押しどき！</figcaption></figure></div></li>
+        </ol>
+        <h3>ほかのボタンと表示</h3>
+        <ol class="list" start="4">
+        <li id="one-4" class=""><h4><span class="n">4</span>文（もん）</h4><p>合戦の中で使うお金です。時間とともにたまり、敵を倒しても増えます。</p><div class="figs"><figure><img src="img/howto/1-purse.jpg" alt="" loading="lazy" width="131" height="48"><figcaption>いまの文 ／ ためられる上限</figcaption></figure></div></li>
+        <li id="one-5" class=""><h4><span class="n">5</span>陣の体力</h4><p>左が自分の陣、右が敵の陣です。敵の陣を0にすれば勝ち、自分の陣が0になると負けです。</p><div class="figs"><figure><img class="wide" src="img/howto/1-hp.jpg" alt="" loading="lazy" width="760" height="97"></figure></div></li>
+        <li id="one-6" class=""><h4><span class="n">6</span>戦場の地図</h4><p>合戦場をまるごと小さくした図です。赤い印が仲間、むらさきの印が敵、白い枠がいま見ているところ。さわると、その場所へ動けます。</p><div class="figs"><figure><img class="wide" src="img/howto/1-mini.jpg" alt="" loading="lazy" width="760" height="66"></figure></div></li>
+        <li id="one-7" class=""><h4><span class="n">7</span>追従（ついじゅう）</h4><p>光っているあいだは、先頭の仲間を画面が追いかけます。戦場を指で横に動かすと切れて、好きなところを見られます。もう一度押すと、もどります。</p><div class="figs"><figure><img src="img/howto/1-follow-on.jpg" alt="" loading="lazy" width="62" height="52"><figcaption>追いかける</figcaption></figure><figure><img src="img/howto/1-follow-off.jpg" alt="" loading="lazy" width="62" height="52"><figcaption>自由に見る</figcaption></figure></div></li>
+        <li id="one-8" class=""><h4><span class="n">8</span>×1（はやさ）</h4><p>押すと、合戦が2倍の速さで進みます。もう一度押すと元にもどります。</p><div class="figs"><figure><img src="img/howto/1-speed1.jpg" alt="" loading="lazy" width="62" height="52"><figcaption>ふつう</figcaption></figure><figure><img src="img/howto/1-speed2.jpg" alt="" loading="lazy" width="62" height="52"><figcaption>2倍</figcaption></figure></div></li>
+        <li id="one-9" class=""><h4><span class="n">9</span>一時停止</h4><p>合戦を止めます。音の設定、やり直し、撤退もここからできます。</p><div class="figs"><figure><img src="img/howto/1-pause.jpg" alt="" loading="lazy" width="52" height="52"></figure></div></li>
+        </ol>
+        <div class="memo"><p>画面の上に「出陣 0/5」のような札が出る合戦場では、同時に出せる仲間の数が決まっています。</p><p>黒鉄モードでは、賽銭箱が「金蔵」という名前になります。はたらきは同じです。</p></div>
+      </div>
+    </div>
+  </section>
+  <section class="panel g2" id="two" aria-label="だるま大合戦2">
+    <h2 class="gname">だるま大合戦2</h2>
+    <p class="lead">くり返すのは、この3つ。<b>仲間を出す</b>・<b>がま口を強化する</b>・<b>ひとふでを描く</b>。右はしの敵の陣をこわせば勝ちです。</p>
+    <div class="cols">
+      <div class="phone-w">
+        <div class="phone"><img src="img/howto/2-screen.jpg" alt="だるま大合戦2の合戦の画面。上から、一時停止・追従・はやさのボタン、合戦場、戦場の地図、がま口・文・ひとふで、仲間の札が並ぶ。" width="780" height="1593"><a class="pin main" href="#two-1" style="left:5.1%;top:76.3%;--i:0" aria-label="1：仲間の札の説明へ">1</a><a class="pin main" href="#two-2" style="left:5.1%;top:59.5%;--i:1" aria-label="2：がま口の説明へ">2</a><a class="pin main" href="#two-3" style="left:94.9%;top:59.5%;--i:2" aria-label="3：ひとふでの説明へ">3</a><a class="pin" href="#two-4" style="left:39.0%;top:62.5%;--i:3" aria-label="4：文（もん）の説明へ">4</a><a class="pin" href="#two-5" style="left:50.0%;top:9.8%;--i:4" aria-label="5：陣の体力の説明へ">5</a><a class="pin" href="#two-6" style="left:67.2%;top:56.5%;--i:5" aria-label="6：戦場の地図の説明へ">6</a><a class="pin" href="#two-7" style="left:68.7%;top:1.5%;--i:6" aria-label="7：追従（ついじゅう）の説明へ">7</a><a class="pin" href="#two-8" style="left:94.9%;top:1.5%;--i:7" aria-label="8：×1（はやさ）の説明へ">8</a><a class="pin" href="#two-9" style="left:5.1%;top:1.5%;--i:8" aria-label="9：一時停止の説明へ">9</a><a class="pin" href="#two-10" style="left:5.1%;top:67.8%;--i:9" aria-label="10：えんぴつの説明へ">10</a></div>
+        <p class="tapnote">番号をタップすると、説明へ飛びます</p>
+      </div>
+      <div class="exp">
+        <h3>まずは、この3つ</h3>
+        <ol class="list main">
+        <li id="two-1" class="full"><h4><span class="n">1</span>仲間の札</h4><p>タップすると、その仲間が出陣します。右上の数字は、出陣に使う「文（もん）」です。</p><div class="figs"><figure><img src="img/howto/2-card-ready.jpg" alt="" loading="lazy" width="124" height="94"><figcaption>金のふち<br>いま出せる</figcaption></figure><figure><img src="img/howto/2-card-wait.jpg" alt="" loading="lazy" width="124" height="94"><figcaption>かげ<br>もう少し待つ</figcaption></figure><figure><img src="img/howto/2-card-poor.jpg" alt="" loading="lazy" width="124" height="94"><figcaption>うすい色<br>文が足りない</figcaption></figure></div></li>
+        <li id="two-2" class=""><h4><span class="n">2</span>がま口</h4><p>押すと強化できます。文のたまる速さと、ためられる上限が上がります。早めに1回強化しておくと、あとが楽です。</p><div class="figs"><figure><img src="img/howto/2-wallet.jpg" alt="" loading="lazy" width="94" height="66"><figcaption>下の数字が、強化に使う文</figcaption></figure></div></li>
+        <li id="two-3" class=""><h4><span class="n">3</span>ひとふで</h4><p>時間がたつと、まわりの金色の輪がのびます。字が「えいっ！」に変わったら押しどき。おたすけだるまの大きな筆が、敵をまとめて吹き飛ばします。</p><div class="figs"><figure><img src="img/howto/2-taiko.jpg" alt="" loading="lazy" width="66" height="66"><figcaption>ためているところ</figcaption></figure><figure><img src="img/howto/2-taiko-ready.jpg" alt="" loading="lazy" width="66" height="66"><figcaption>押しどき！</figcaption></figure></div></li>
+        </ol>
+        <h3>ほかのボタンと表示</h3>
+        <ol class="list" start="4">
+        <li id="two-4" class=""><h4><span class="n">4</span>文（もん）</h4><p>合戦の中で使うお金です。時間とともにたまり、敵を倒しても増えます。</p><div class="figs"><figure><img src="img/howto/2-purse.jpg" alt="" loading="lazy" width="131" height="48"><figcaption>いまの文 ／ ためられる上限</figcaption></figure></div></li>
+        <li id="two-5" class=""><h4><span class="n">5</span>陣の体力</h4><p>左が自分の陣、右が敵の陣です。敵の陣を0にすれば勝ち、自分の陣が0になると負けです。</p><div class="figs"><figure><img class="wide" src="img/howto/2-hp.jpg" alt="" loading="lazy" width="760" height="97"></figure></div></li>
+        <li id="two-6" class=""><h4><span class="n">6</span>戦場の地図</h4><p>合戦場をまるごと小さくした図です。赤い印が仲間、むらさきの印が敵、白い枠がいま見ているところ。さわると、その場所へ動けます。</p><div class="figs"><figure><img class="wide" src="img/howto/2-mini.jpg" alt="" loading="lazy" width="760" height="66"></figure></div></li>
+        <li id="two-7" class=""><h4><span class="n">7</span>追従（ついじゅう）</h4><p>光っているあいだは、先頭の仲間を画面が追いかけます。戦場を指で横に動かすと切れて、好きなところを見られます。もう一度押すと、もどります。</p><div class="figs"><figure><img src="img/howto/2-follow-on.jpg" alt="" loading="lazy" width="62" height="52"><figcaption>追いかける</figcaption></figure><figure><img src="img/howto/2-follow-off.jpg" alt="" loading="lazy" width="62" height="52"><figcaption>自由に見る</figcaption></figure></div></li>
+        <li id="two-8" class=""><h4><span class="n">8</span>×1（はやさ）</h4><p>押すと、合戦が2倍の速さで進みます。もう一度押すと元にもどります。</p><div class="figs"><figure><img src="img/howto/2-speed1.jpg" alt="" loading="lazy" width="62" height="52"><figcaption>ふつう</figcaption></figure><figure><img src="img/howto/2-speed2.jpg" alt="" loading="lazy" width="62" height="52"><figcaption>2倍</figcaption></figure></div></li>
+        <li id="two-9" class=""><h4><span class="n">9</span>一時停止</h4><p>合戦を止めます。音の設定、やり直し、撤退もここからできます。</p><div class="figs"><figure><img src="img/howto/2-pause.jpg" alt="" loading="lazy" width="52" height="52"></figure></div></li>
+        <li id="two-10" class="full pen"><h4><span class="n">10</span>えんぴつ</h4><p>7つめの合戦場「どんぐりの丘」から使えます。「かべ」か「坂」をえらんで戦場をなぞると、描いた絵がほんものになります。1回描いたら、えんぴつをけずるまで少し待ちます。</p><div class="figs"><figure><img class="wide" src="img/howto/2-oek.jpg" alt="" loading="lazy" width="760" height="143"></figure></div><div class="figs two"><figure><img class="wide" src="img/howto/2-kabe.jpg" alt="" loading="lazy" width="640" height="311"><figcaption><b>かべ</b>：たてになぞる。敵をしばらく食い止めます（仲間は通りぬけます）</figcaption></figure><figure><img class="wide" src="img/howto/2-saka.jpg" alt="" loading="lazy" width="640" height="311"><figcaption><b>坂</b>：左から右へなぞる。仲間はかけおりて速くなり、敵はのぼるのに時間がかかります</figcaption></figure></div></li>
+        </ol>
+        <div class="memo"><p>画面の上に「出陣 0/5」のような札が出る合戦場では、同時に出せる仲間の数が決まっています。</p><p>かかしモードでは、がま口が「米俵」、ひとふでが「まほう」という名前になります。はたらきは同じです。</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <a class="btn" href="index.html">公式サイトへもどる</a>
+  <p>© 2026 だるま大合戦</p>
+</div></footer>
+
+<script>
+{
+  /* 上のボタンで「1」と「2」の説明を切りかえる。URL の最後が #two なら「2」から開く */
+  const tabs = [...document.querySelectorAll('.tabs a')], panels = [...document.querySelectorAll('.panel')];
+  const show = move => {
+    const h = location.hash.slice(1), id = h.startsWith('two') ? 'two' : 'one';
+    panels.forEach(p => p.classList.toggle('on', p.id === id));
+    tabs.forEach(t => t.toggleAttribute('aria-current', t.hash === '#' + id));
+    const li = h.includes('-') && document.getElementById(h);
+    if (li) { li.scrollIntoView({ block: 'center' }); li.classList.remove('hit'); void li.offsetWidth; li.classList.add('hit'); }
+    else if (move) scrollTo(0, 0);
+  };
+  addEventListener('hashchange', () => show(true));
+  /* 同じ番号をもう一度押したときも、説明を光らせる */
+  document.addEventListener('click', e => { const a = e.target.closest('.pin'); if (a && a.hash === location.hash) { e.preventDefault(); show(false); } });
+  show(false);
+}
+</script>
+</body>
+</html>
