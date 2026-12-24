@@ -381,8 +381,20 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--kin);outline-offset
 .info{background:var(--ur);color:var(--washi)}
 .info .cols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(28px,5vw,64px)}
 @media(max-width:860px){.info .cols{grid-template-columns:minmax(0,1fr)}}
-.news{list-style:none;margin:0;padding:0;border-top:2px solid #4a372f}
-.news li{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:12px;padding:16px 0;border-bottom:2px solid #4a372f}
+/* お知らせは枠の中に --rows 行ぶんだけ見せ、つづきは枠の中で下へスクロールする（行数を変えるときは、この数字だけ） */
+.news-w{--rows:10;position:relative;margin-bottom:20px}
+.news-box{max-height:calc(var(--rows) * 28px);overflow-y:auto;border:2px solid #4a372f;border-radius:18px;background:var(--ur2);padding:0 18px;scrollbar-width:thin;scrollbar-color:var(--kin) transparent}
+.news-box:focus-visible{outline:3px solid var(--kin);outline-offset:3px}
+.news-w::after{content:"";position:absolute;inset:auto 2px 2px;height:74px;border-radius:0 0 16px 16px;background:linear-gradient(transparent,var(--ur2) 82%);pointer-events:none;opacity:0;transition:opacity .25s}
+.news-w.tsuzuki::after{opacity:1}
+.news-more{position:absolute;left:50%;bottom:-20px;z-index:1;transform:translateX(-50%);display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 20px;border:3px solid #000;border-radius:999px;background:var(--kin);color:var(--sumi);font:900 15px/1.2 "Zen Maru Gothic",sans-serif;white-space:nowrap;cursor:pointer;transition:opacity .25s,visibility .25s}
+.news-more::after{content:"";width:9px;height:9px;border:solid var(--sumi);border-width:0 3px 3px 0;rotate:45deg;translate:0 -2px;animation:fuwa 1s ease-in-out infinite alternate}
+@keyframes fuwa{to{translate:0 2px}}
+.news-w:not(.tsuzuki) .news-more{opacity:0;visibility:hidden}
+.news{list-style:none;margin:0;padding:0}
+.news li{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:12px;padding:16px 0}
+.news li+li{border-top:2px solid #4a372f}
+@media(max-width:560px){.news li{grid-template-columns:minmax(0,1fr);gap:0;padding:14px 0}}
 .news time{font:400 15px/1.75 var(--d);color:var(--kin)}
 .news p{margin:0}
 .sns-c{display:grid;gap:14px}
@@ -402,6 +414,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--kin);outline-offset
   <div class="wrap cols">
     <div>
       <h2>お知らせ</h2>
+      <div class="news-w"><div class="news-box" tabindex="0" role="region" aria-label="お知らせの一覧">
       <ul class="news">
         <li><time datetime="2026-12-21">2026.12.21</time><p>「だるま大合戦」をバージョン1.0.2にアップデートしました。「このアプリについて」に出るバージョンの表示を直しました。</p></li>
         <li><time datetime="2026-12-20">2026.12.20</time><p>公式サイトをひらきました。「だるま大合戦」シリーズのお知らせは、ここと Instagram・Threads でお届けします。</p></li>
@@ -410,6 +423,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--kin);outline-offset
         <li><time datetime="2026-11-30">2026.11.30</time><p>「だるま大合戦」をバージョン1.0.1にアップデートしました。<br>・iPhoneを横にしたとき、合戦の画面で「賽銭箱」と文の数字が重なっていたのを直しました。<br>・横向きの合戦で、はじめに出る説明の文が画面の端で切れていたのを直しました。<br>・横向きの合戦の結果で、題や数字がボタンに隠れていたのを直しました。<br>・最終決戦の地図に「達磨丸の舟づくり」を加えました。舟ができあがる場面を、何度でも見返せます。<br>・そのほか、細かな表示を整えました。</p></li>
         <li><time datetime="2026-11-14">2026.11.14</time><p>「だるま大合戦 片目のだるまと鬼の王」の配信がはじまりました。</p></li>
       </ul>
+      </div><button class="news-more" type="button">前のお知らせ</button></div>
     </div>
     <div id="sns">
       <h2>最新情報は SNS で</h2>
@@ -520,6 +534,13 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--kin);outline-offset
     rvs.forEach(el => io.observe(el));
     setTimeout(() => { if (!heard) rvs.forEach(show); }, 2500);   // 判定がとどかない環境では、全部見せる
   } else rvs.forEach(show);
+
+  /* お知らせ：まだ下につづきがあるあいだだけ、「前のお知らせ」のボタンと、すそのぼかしを出す */
+  const nw = document.querySelector('.news-w'), nb = nw.querySelector('.news-box');
+  const more = () => nw.classList.toggle('tsuzuki', nb.scrollHeight - nb.clientHeight - nb.scrollTop > 6);
+  nb.addEventListener('scroll', more, { passive: true });
+  addEventListener('resize', more); addEventListener('load', more); document.fonts?.ready.then(more); more();
+  nw.querySelector('.news-more').addEventListener('click', () => nb.scrollBy({ top: nb.clientHeight * 0.75, behavior: reduce ? 'auto' : 'smooth' }));
 
   /* さわると跳ねる（合戦の絵の仲間・キャラクターの札） */
   document.addEventListener('click', e => {
