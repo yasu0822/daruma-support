@@ -462,11 +462,31 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--kin);outline-offset
 </section>
 
 <style>
+.contact{background:var(--washi);padding-top:0}
+.contact-box{max-width:760px;margin:0 auto;padding:clamp(20px,3.5vw,34px);border:3px solid var(--sumi);border-radius:20px;background:var(--washi2);box-shadow:0 5px 0 var(--sumi)}
+.contact-box h2{font-size:clamp(23px,3.4vw,30px);margin-bottom:12px}
+.contact-box p{margin:0 0 12px}
+.contact-box p:last-child{margin:0;font-size:14px}
+.contact-box .mail a{font-weight:900;color:var(--shu2);overflow-wrap:anywhere}
+</style>
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <div class="contact-box">
+      <h2>グッズのお問い合わせ</h2>
+      <p>「だるま大合戦」のグッズについてのご質問は、下のメールアドレスまでお送りください。件名に商品名を書いていただけると助かります。</p>
+      <p class="mail"><b>メール：</b><a href="mailto:narrative.self.inquiry.lab@gmail.com">narrative.self.inquiry.lab@gmail.com</a></p>
+      <p>販売元：ナラティブ自己探究所</p>
+    </div>
+  </div>
+</section>
+
+<style>
 .foot{background:#120c0b;color:#d9ccb6;font-size:14px}
 .foot .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:start}
 @media(max-width:760px){.foot .wrap{grid-template-columns:minmax(0,1fr)}}
 .foot img{height:36px;width:auto;margin-bottom:10px}
-.foot nav{display:grid;grid-template-columns:repeat(2,minmax(0,auto));gap:6px 28px}
+.foot nav{display:grid;grid-template-columns:repeat(3,minmax(0,auto));gap:6px 28px}
+@media(max-width:560px){.foot nav{grid-template-columns:repeat(2,minmax(0,auto))}}
 .foot nav div b{display:block;color:var(--kin);font-weight:900;margin-bottom:2px}
 .foot nav a{display:block;padding:5px 0;text-decoration:none}
 .foot nav a:hover{color:var(--washi2);text-decoration:underline}
@@ -482,6 +502,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--kin);outline-offset
     <nav aria-label="サポート">
       <div><b>だるま大合戦</b><a href="support.html">サポート・お問い合わせ</a><a href="privacy.html">プライバシーポリシー</a></div>
       <div><b>だるま大合戦2</b><a href="../daruma2-support/">サポート・お問い合わせ</a><a href="../daruma2-support/privacy.html">プライバシーポリシー</a></div>
+      <div><b>グッズ</b><a href="#contact">お問い合わせ</a></div>
     </nav>
   </div>
 </footer>
