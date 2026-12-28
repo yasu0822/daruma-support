@@ -123,7 +123,9 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--kin);outline-offset
 @media(max-width:700px){.stage.w{display:none}.stage.t{display:block}}
 .stage .bg{position:absolute;inset:0;width:100%;height:100%}
 .sp{position:absolute;display:block;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.sp img{width:100%;height:auto;transform-origin:50% 94%;animation:yura 2.2s ease-in-out calc(var(--i,0) * -.43s) infinite alternate}
+/* 影は絵と別にして、跳ねても地面に残す */
+.sp .kage{position:absolute;border-radius:50%;background:rgba(0,0,0,.216)}
+.sp img{position:relative;width:100%;height:auto;transform-origin:50% 94%;animation:yura 2.2s ease-in-out calc(var(--i,0) * -.43s) infinite alternate}
 .sp.o img{animation-name:bob;animation-duration:.9s}
 .sp.d{translate:calc(var(--p,0) * 6cqw) 0;animation:inL 1s cubic-bezier(.2,.8,.3,1.15) calc(.2s + var(--i,0) * .07s) backwards}
 .sp.o{translate:calc(var(--p,0) * -6cqw) 0;animation:inR 1s cubic-bezier(.2,.8,.3,1.15) calc(.2s + var(--i,0) * .07s) backwards}
@@ -151,21 +153,21 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--kin);outline-offset
   <div class="stage w" role="img" aria-label="だるまの仲間たちと鬼の軍勢が、野原で向かい合う合戦の絵。空には鬼の王・黒鉄の影。">
     <img class="bg" src="img/hero/w-bg.jpg" alt="" width="1920" height="912">
     <span class="sp boss" style="left:64.55%;top:26.74%;width:22.2%"><img src="img/hero/w-boss.png" alt="" width="444" height="450"></span>
-    <span class="sp o" style="left:55.2%;top:71.58%;width:6.9%;--i:0"><img src="img/hero/w-4-koni.png" alt="" width="138" height="205"></span>
-    <span class="sp d" style="left:17.05%;top:75.05%;width:10.85%;--i:1"><img src="img/hero/w-1-yumi.png" alt="" width="217" height="172"></span>
-    <span class="sp d" style="left:23.75%;top:74.32%;width:15.65%;--i:2"><img src="img/hero/w-2-yari.png" alt="" width="313" height="179"></span>
-    <span class="sp d" style="left:38.55%;top:72.95%;width:8.4%;--i:3"><img src="img/hero/w-3-ko.png" alt="" width="168" height="192"></span>
-    <span class="sp o" style="left:76.15%;top:69.16%;width:7.7%;--i:4"><img src="img/hero/w-6-kasa.png" alt="" width="154" height="228"></span>
-    <span class="sp o" style="left:60.4%;top:55.68%;width:14.15%;--i:5"><img src="img/hero/w-5-aka.png" alt="" width="283" height="357"></span>
-    <span class="sp d" style="left:2.4%;top:55.16%;width:16.55%;--i:6"><img src="img/hero/w-0-oo.png" alt="" width="331" height="361"></span>
-    <span class="sp o" style="left:78.65%;top:35.16%;width:21.45%;--i:7"><img src="img/hero/w-7-ooni.png" alt="" width="429" height="552"></span>
+    <span class="sp o" style="left:55.2%;top:71.58%;width:6.9%;--i:0"><i class="kage" style="left:12.3%;top:87.6%;width:85.54%;height:11.38%"></i><img src="top-w-4-koni.png" alt="" width="138" height="205"></span>
+    <span class="sp d" style="left:17.05%;top:75.05%;width:10.85%;--i:1"><i class="kage" style="left:7.99%;top:85.2%;width:56.79%;height:13.59%"></i><img src="top-w-1-yumi.png" alt="" width="217" height="172"></span>
+    <span class="sp d" style="left:23.75%;top:74.32%;width:15.65%;--i:2"><i class="kage" style="left:12.85%;top:85.79%;width:41.4%;height:13.06%"></i><img src="top-w-2-yari.png" alt="" width="313" height="179"></span>
+    <span class="sp d" style="left:38.55%;top:72.95%;width:8.4%;--i:3"><i class="kage" style="left:4.07%;top:86.72%;width:85.91%;height:12.19%"></i><img src="top-w-3-ko.png" alt="" width="168" height="192"></span>
+    <span class="sp o" style="left:76.15%;top:69.16%;width:7.7%;--i:4"><i class="kage" style="left:1.53%;top:88.83%;width:96.89%;height:10.25%"></i><img src="top-w-6-kasa.png" alt="" width="154" height="228"></span>
+    <span class="sp o" style="left:60.4%;top:55.68%;width:14.15%;--i:5"><i class="kage" style="left:22.69%;top:92.5%;width:76.18%;height:6.7%"></i><img src="top-w-5-aka.png" alt="" width="283" height="357"></span>
+    <span class="sp d" style="left:2.4%;top:55.16%;width:16.55%;--i:6"><i class="kage" style="left:2.56%;top:92.95%;width:86.7%;height:6.43%"></i><img src="top-w-0-oo.png" alt="" width="331" height="361"></span>
+    <span class="sp o" style="left:78.65%;top:35.16%;width:21.45%;--i:7"><i class="kage" style="left:24.17%;top:95.19%;width:76.12%;height:4.26%"></i><img src="top-w-7-ooni.png" alt="" width="429" height="552"></span>
   </div>
   <div class="stage t" role="img" aria-label="だるまの仲間たちと鬼の軍勢が、野原で向かい合う合戦の絵。空には鬼の王・黒鉄の影。">
     <img class="bg" src="img/hero/t-bg.jpg" alt="" width="1000" height="1375">
     <span class="sp boss" style="left:37.0%;top:28.58%;width:57.6%"><img src="img/hero/t-boss.png" alt="" width="576" height="583"></span>
-    <span class="sp d" style="left:40.3%;top:76.07%;width:20.6%;--i:0"><img src="img/hero/t-1-ko.png" alt="" width="206" height="239"></span>
-    <span class="sp o" style="left:59.8%;top:62.84%;width:33.2%;--i:1"><img src="img/hero/t-2-aka.png" alt="" width="332" height="421"></span>
-    <span class="sp d" style="left:3.8%;top:65.16%;width:35.2%;--i:2"><img src="img/hero/t-0-oo.png" alt="" width="352" height="389"></span>
+    <span class="sp d" style="left:40.3%;top:76.07%;width:20.6%;--i:0"><i class="kage" style="left:3.19%;top:86.33%;width:87.78%;height:12.59%"></i><img src="top-t-1-ko.png" alt="" width="206" height="239"></span>
+    <span class="sp o" style="left:59.8%;top:62.84%;width:33.2%;--i:1"><i class="kage" style="left:22.68%;top:92.1%;width:76.33%;height:7.41%"></i><img src="top-t-2-aka.png" alt="" width="332" height="421"></span>
+    <span class="sp d" style="left:3.8%;top:65.16%;width:35.2%;--i:2"><i class="kage" style="left:2.62%;top:91.63%;width:86.81%;height:7.67%"></i><img src="top-t-0-oo.png" alt="" width="352" height="389"></span>
   </div>
   <h1><img src="img/logo.png" alt="だるま大合戦" width="1266" height="231"></h1>
   <p class="tag">公式サイト</p>
