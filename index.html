@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>だるま大合戦 公式サイト</title>
-<meta name="claude:search" content="和風の合戦ゲーム「だるま大合戦」シリーズの公式サイト。iPhoneアプリ「だるま大合戦」「だるま大合戦2」の紹介、あらすじ、キャラクター、遊び方、お知らせをまとめ、制作中の「だるま大合戦3」も載せています。朱と墨と和紙の色で、ゲームの絵をそのまま使い、スクロールするとキャラクターが動いたり、ころ丸が画面の上を転がったりします。">
-<meta name="description" content="だるまの「ころ丸」が、仲間をくり出して敵の陣に挑む。iPhoneアプリ「だるま大合戦」シリーズの公式サイトです。あらすじ・キャラクター・遊び方・お知らせ。">
+<meta name="claude:search" content="和風の合戦ゲーム「だるま大合戦」シリーズの公式サイト。iPhoneアプリ「だるま大合戦」「だるま大合戦2」の紹介、あらすじ、キャラクター、「ころ丸の絵描きうた」の動画、遊び方、お知らせをまとめ、制作中の「だるま大合戦3」も載せています。朱と墨と和紙の色で、ゲームの絵をそのまま使い、スクロールするとキャラクターが動いたり、ころ丸が画面の上を転がったりします。">
+<meta name="description" content="だるまの「ころ丸」が、仲間をくり出して敵の陣に挑む。iPhoneアプリ「だるま大合戦」シリーズの公式サイトです。あらすじ・キャラクター・絵描きうた・遊び方・お知らせ。">
 <meta name="theme-color" content="#1b1311">
 <!-- SNS で URL を貼ったときに出る絵と文 -->
 <meta property="og:type" content="website">
@@ -39,6 +39,14 @@ h1,h2,h3{font-family:var(--d);font-weight:400;line-height:1.15;margin:0}
 .btn.kin{background:var(--kin);color:var(--sumi)}.btn.ghost{background:var(--washi2);color:var(--sumi)}
 .btn.off{background:#cfc4b2;color:#6b5f55;box-shadow:none;pointer-events:none}.btn.off::after{content:"（準備中）";font-weight:700}
 a:focus-visible,button:focus-visible{outline:3px solid var(--kin);outline-offset:3px}
+/* 作品の切りかえ：data-pick の中に data-game の箱が2つ以上あると、ボタンが自動で出る（いちばん下のプログラム） */
+.pick{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;margin:0 0 22px;max-width:600px}
+.pick button{display:flex;align-items:center;justify-content:center;gap:9px;min-height:54px;padding:8px 10px;border:3px solid var(--sumi);border-radius:16px;background:var(--washi2);color:var(--sumi);font:900 16px/1.25 "Zen Maru Gothic",sans-serif;box-shadow:0 4px 0 var(--sumi);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pick b{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--sumi);color:var(--washi2);font:400 16px/1 var(--d)}
+.pick button[aria-pressed=true]{background:var(--kin);translate:0 3px;box-shadow:0 1px 0 var(--sumi)}
+.pick button[aria-pressed=true] b{background:var(--shu);color:#fff}
+.pick button:focus-visible{outline-color:#fff}
+@media(max-width:520px){.pick:has(button:nth-child(3)) button{flex-direction:column;gap:5px;font-size:14px;padding-inline:4px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -91,13 +99,13 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--kin);outline-offset
 .sns-i a{width:40px;height:40px;display:grid;place-items:center;border-radius:50%;background:var(--ur2);color:var(--washi)}
 .sns-i a.off{opacity:.35;pointer-events:none}
 .sns-i svg{width:22px;height:22px}
-@media(max-width:720px){.top{position:relative}.top .wrap{flex-wrap:wrap;row-gap:0}.top nav{order:3;flex-basis:100%;margin:0 -10px}.top .sns-i{margin-left:auto}}
+@media(max-width:720px){.top{position:relative}.top .wrap{flex-wrap:wrap;row-gap:0}.top nav{order:3;flex-basis:100%;margin:0 -8px;gap:0}.top nav a{padding-inline:8px}.top .sns-i{margin-left:auto}}
 </style>
 <header class="top">
   <div class="wrap">
     <a class="home" href="#top" aria-label="だるま大合戦 公式サイトのはじめへ"><img src="img/logo.png" alt="だるま大合戦" width="1266" height="231"></a>
     <nav aria-label="ページ内の案内">
-      <a href="#games">ゲーム</a><a href="#story">あらすじ</a><a href="#chara">キャラクター</a><a href="#howto">遊び方</a><a href="#news">お知らせ</a><a href="#more">これから</a>
+      <a href="#games">ゲーム</a><a href="#story">あらすじ</a><a href="#chara">キャラクター</a><a href="#uta">絵描きうた</a><a href="#howto">遊び方</a><a href="#news">お知らせ</a><a href="#more">これから</a>
     </nav>
     <div class="sns-i">
       <a data-link="instagram" href="#sns" aria-label="Instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg></a>
@@ -241,8 +249,9 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--kin);outline-offset
 <style>
 .story{background:var(--ur);color:var(--washi)}
 .story .sec-l{color:#d9ccb6}
-.tales{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
-@media(max-width:800px){.tales{grid-template-columns:minmax(0,1fr)}}
+.tales{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(20px,3vw,32px)}
+@media(min-width:801px){.story .pick{display:none}}
+@media(max-width:800px){.tales{grid-template-columns:minmax(0,1fr)}.tale.off{display:none}}
 .tale{background:var(--ur2);border-radius:22px;padding:clamp(20px,3vw,32px);border:2px solid #4a372f}
 .tale header{display:flex;align-items:center;gap:14px;margin-bottom:12px}
 .tale header img{width:86px;height:86px;flex:none;background:var(--washi2);border-radius:50%;border:3px solid var(--kin)}
@@ -256,15 +265,15 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--kin);outline-offset
   <div class="wrap">
     <h2 class="sec-h">あらすじ</h2>
     <p class="sec-l">だるまは、願いをこめて片方の目を描き、願いがかなったら、もう片方の目を描きます。ころ丸の物語も、片目からはじまります。</p>
-    <div class="tales">
-      <article class="tale">
+    <div class="tales" data-pick="あらすじを見る作品">
+      <article class="tale" data-game="1" data-label="鬼の山">
         <header><img src="img/chara/c1-ko.png" alt="片目のころ丸" loading="lazy" width="300" height="300"><div><small>だるま大合戦</small><h3>片目のだるまと鬼の王</h3></div></header>
         <p>山のふもとの達磨寺には、たくさんのだるまたちが暮らしていました。そのなかに、まだ片方の目しか描かれていない、小さなだるま「ころ丸」がいました。</p>
         <p>ある日、山の上から鬼の軍勢が下りてきます。ころ丸の願いは「この村を守ること」。福然和尚に送り出され、仲間のだるまたちを率いて、雪の峠をこえ、鬼の山へ出陣します。</p>
         <p>鬼たちを率いるのは、山頂の御殿にいる鬼の王「黒鉄（くろがね）」。人の願いを憎むという黒鉄に、いったい何があったのでしょうか。</p>
         <blockquote class="say"><cite>ころ丸</cite>転んでも起きる。それが、だるまだ！</blockquote>
       </article>
-      <article class="tale">
+      <article class="tale" data-game="2" data-label="絵本のなか">
         <header><img src="img/chara/c2-ko.png" alt="両目になったころ丸" loading="lazy" width="300" height="300"><div><small>だるま大合戦2</small><h3>絵本のなかの大ぼうけん</h3></div></header>
         <p>願いがかなって、両目になったころ丸。おたすけだるまの家で、風でひらいた机の上の絵本にそっとふれると――気がつけば、色えんぴつで描いたような、ふしぎな野原にいました。</p>
         <p>絵本の中では、てんとう虫やカブトムシ、どんぐりたちが、なぜか命を吹きこまれて暴れています。絵本の外からは、おたすけだるまが大きな筆で、リスだるまやクマだるまを描いて送ってくれます。</p>
@@ -281,6 +290,8 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--kin);outline-offset
 .chara .sec-l{color:#fde9df}
 .chara h3{font-size:clamp(22px,2.6vw,28px);margin:8px 0 16px;color:var(--washi2)}
 .chara h3 span{font:900 15px "Zen Maru Gothic",sans-serif;margin-left:10px;color:#fde9df}
+.cast.off{display:none}
+.cast .grid{margin-bottom:0}.cast+.cast{margin-top:36px}.js .cast+.cast{margin-top:0}
 /* 12枚ずつ：6列×2・4列×3・3列×4・2列×6 のどれでも、すきまなく並ぶ */
 .grid{list-style:none;margin:0 0 36px;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
 @media(max-width:1100px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
@@ -299,6 +310,8 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--kin);outline-offset
   <div class="wrap">
     <h2 class="sec-h">キャラクター</h2>
     <p class="sec-l">合戦にくり出す仲間と、立ちはだかる相手たち。ここにいるのは、ほんの一部です。ほかの仲間には、おみくじや合戦の中で出会えます。</p>
+    <div data-pick="キャラクターを見る作品">
+    <div class="cast" data-game="1" data-label="鬼の山">
     <h3>だるま大合戦<span>だるまと鬼</span></h3>
     <ul class="grid">
       <li><img src="img/chara/c1-ko.png" alt="" loading="lazy" width="300" height="300"><i>主人公</i><b>ころ丸</b><p>寺の片目だるま。小だるまたちの先頭に立って、ころころ転がっていく。</p></li>
@@ -314,6 +327,8 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--kin);outline-offset
       <li class="teki"><img src="img/chara/c1-kurogane.png" alt="" loading="lazy" width="300" height="300"><i>鬼の王</i><b>黒鉄</b><p>山頂の御殿にいる、鬼の王。人の願いを憎んでいるというが……。</p></li>
       <li class="nazo"><img src="img/chara/c1-hidden.png" alt="まだ見ぬ仲間の影" loading="lazy" width="300" height="300"><i>おみくじで</i><b>？？？</b><p>仲間は、だるまと鬼をあわせて33。まだ見ぬ仲間は、おみくじを引いて見つけよう。</p></li>
     </ul>
+    </div>
+    <div class="cast" data-game="2" data-label="絵本のなか">
     <h3>だるま大合戦2<span>絵本の仲間と虫たち</span></h3>
     <ul class="grid">
       <li><img src="img/chara/c2-ko.png" alt="" loading="lazy" width="300" height="300"><i>主人公</i><b>ころ丸</b><p>達磨寺の両目のだるま。絵本の中に吸いこまれてしまった。</p></li>
@@ -329,6 +344,66 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--kin);outline-offset
       <li class="teki"><img src="img/chara/c2-kurogane.png" alt="" loading="lazy" width="300" height="300"><i>なぞの相手</i><b>かかし</b><p>畑に立つ、ふしぎなかかし。自分の名前を、どうしても思い出せない。</p></li>
       <li class="nazo"><img src="img/chara/c2-hidden.png" alt="まだ見ぬ仲間の影" loading="lazy" width="300" height="300"><i>おみくじの書で</i><b>？？？</b><p>仲間は、だるまとかかし側をあわせて33。どのページから来るかは、引いてのおたのしみ。</p></li>
     </ul>
+    </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.uta{background:var(--kin)}
+.uta .wrap{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);grid-template-areas:"v h" "v k";grid-template-rows:auto 1fr;column-gap:clamp(28px,5vw,64px);align-items:start}
+.uta .hd{grid-area:h}.uta .kaki{grid-area:k}
+.uta .sec-l{margin-bottom:22px}
+/* 動画：押すまで読みこまない。大きな再生ボタンは、押すと消えて、ふつうの操作ボタンに変わる */
+.mv{grid-area:v;margin:0;position:relative}
+.mv .fr{position:relative;aspect-ratio:9/16;border:6px solid var(--sumi);border-radius:26px;overflow:hidden;background:#6b4022;box-shadow:0 8px 0 rgba(35,26,23,.28)}
+.mv video{display:block;width:100%;height:100%;object-fit:cover}
+.mv .play{position:absolute;inset:0;width:100%;border:0;padding:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.mv .play[hidden]{display:none}
+.mv .play i{position:absolute;left:50%;top:74.5%;translate:-50% -50%;display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 24px 8px 20px;border-radius:999px;background:var(--shu);color:#fff;border:3px solid var(--sumi);box-shadow:0 4px 0 var(--sumi);font:900 18px/1.2 "Zen Maru Gothic",sans-serif;white-space:nowrap;transition:transform .12s}
+.mv .play i::before{content:"";border-style:solid;border-width:9px 0 9px 15px;border-color:transparent transparent transparent #fff}
+.mv .play:hover i{transform:translateY(-2px)}.mv .play:active i{transform:translateY(2px)}
+.mv .play:focus-visible{outline:4px solid var(--shu);outline-offset:-10px;border-radius:20px}
+.mv figcaption{margin-top:18px;text-align:center;font-size:14px;font-weight:700}
+.kaki h3{font-size:clamp(21px,2.6vw,26px);margin-bottom:12px}
+.kaki ol{list-style:none;counter-reset:k;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.kaki li{counter-increment:k;position:relative;background:var(--washi2);border:3px solid var(--sumi);border-radius:18px;padding:12px 10px 12px;text-align:center;box-shadow:0 4px 0 var(--sumi)}
+.kaki li::before{content:counter(k);position:absolute;left:8px;top:8px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--shu);color:#fff;font:400 16px/1 var(--d)}
+.kaki img{width:min(100%,116px);height:auto;margin:0 auto 4px}
+.kaki b{display:block;font-weight:900;font-size:15px;line-height:1.85;word-break:keep-all}
+.kaki rt{font-size:8px;font-weight:700;letter-spacing:-.03em}
+.kaki small{display:block;font-size:13px;line-height:1.5;color:#6b4a2a;font-weight:700;margin-top:2px}
+@media(max-width:1100px){.kaki ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1100px) and (min-width:960px){.kaki li{display:grid;grid-template-columns:84px minmax(0,1fr);column-gap:10px;text-align:left;align-content:center}.kaki img{grid-row:1/3;margin:0}.kaki b{align-self:end}}
+@media(max-width:959px){.uta .wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"h" "v" "k";grid-template-rows:none}.mv{width:min(78vw,320px);margin:0 auto 34px}.kaki ol{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:640px){.kaki ol{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+</style>
+<section class="band uta" id="uta">
+  <div class="wrap">
+    <div class="hd">
+      <h2 class="sec-h">ころ丸の絵描きうた</h2>
+      <p class="sec-l">歌いながら、いっしょに描いてみよう。子どもたちの歌に合わせて、8つの手順でころ丸ができあがります。</p>
+    </div>
+    <figure class="mv">
+      <div class="fr">
+        <video src="video/koromaru-ekakiuta.mp4" poster="img/uta/poster.jpg" preload="none" playsinline controls width="720" height="1280" aria-label="ころ丸の絵描きうたの動画。子どもたちの歌に合わせて、筆がころ丸を描いていく。"></video>
+        <button class="play" type="button" aria-label="絵描きうたを再生する" hidden><i>再生する</i></button>
+      </div>
+      <figcaption>1分3秒・音が出ます</figcaption>
+    </figure>
+    <div class="kaki">
+      <h3>かきかた</h3>
+      <ol>
+        <li><img src="img/uta/1.webp" alt="" loading="lazy" width="320" height="340"><b><ruby>目玉焼<rt>めだまや</rt></ruby>きが<wbr>ありまして</b><small>からだと、顔の形</small></li>
+        <li><img src="img/uta/2.webp" alt="" loading="lazy" width="320" height="340"><b><ruby>黄身<rt>きみ</rt></ruby>の<ruby>上<rt>うえ</rt></ruby>に<wbr><ruby>穴<rt>あな</rt></ruby><ruby>二<rt>ふた</rt></ruby>つ</b><small>両目</small></li>
+        <li><img src="img/uta/3.webp" alt="" loading="lazy" width="320" height="340"><b><ruby>虹<rt>にじ</rt></ruby>が<ruby>2<rt>ふた</rt></ruby>つ<wbr>かかったら</b><small>まゆ毛</small></li>
+        <li><img src="img/uta/4.webp" alt="" loading="lazy" width="320" height="340"><b><ruby>右<rt>みぎ</rt></ruby>の<ruby>穴<rt>あな</rt></ruby>の<wbr><ruby>底<rt>そこ</rt></ruby>に<wbr>おはぎ</b><small>右の目の黒目</small></li>
+        <li><img src="img/uta/5.webp" alt="" loading="lazy" width="320" height="340"><b>かもめ<ruby>一羽<rt>いちわ</rt></ruby><wbr>とんできて</b><small>鼻の下のひげ</small></li>
+        <li><img src="img/uta/6.webp" alt="" loading="lazy" width="320" height="340"><b>ドーナツ<ruby>半分<rt>はんぶん</rt></ruby><wbr><ruby>落<rt>お</rt></ruby>としたよ</b><small>にっこりした くち</small></li>
+        <li><img src="img/uta/7.webp" alt="" loading="lazy" width="320" height="340"><b>すべりだいを<wbr><ruby>滑<rt>すべ</rt></ruby>ってね</b><small>顔の横の、金色の線</small></li>
+        <li><img src="img/uta/8.webp" alt="" loading="lazy" width="320" height="340"><b>「<ruby>福<rt>ふく</rt></ruby>」を<ruby>書<rt>か</rt></ruby>いたら<wbr>「ころ<ruby>丸<rt>まる</rt></ruby>」</b><small>「福」の字。赤くぬって完成！</small></li>
+      </ol>
+    </div>
   </div>
 </section>
 
@@ -396,7 +471,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--kin);outline-offset
 .news li+li{border-top:2px solid #4a372f}
 @media(max-width:560px){.news li{grid-template-columns:minmax(0,1fr);gap:0;padding:14px 0}}
 .news time{font:400 15px/1.75 var(--d);color:var(--kin)}
-.news p{margin:0}
+.news p{margin:0}.news a{color:var(--kin);font-weight:900}
 .sns-c{display:grid;gap:14px}
 .sns-c a{display:grid;grid-template-columns:56px minmax(0,1fr) auto;align-items:center;gap:14px;padding:16px 18px;background:var(--washi2);color:var(--sumi);border:3px solid var(--sumi);border-radius:18px;text-decoration:none;box-shadow:0 5px 0 #000}
 .sns-c a{transition:transform .2s}.sns-c a:hover{transform:translateY(-3px)}.sns-c a:hover .ic{animation:yura .35s ease-in-out 2 alternate}
@@ -416,6 +491,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--kin);outline-offset
       <h2>お知らせ</h2>
       <div class="news-w"><div class="news-box" tabindex="0" role="region" aria-label="お知らせの一覧">
       <ul class="news">
+        <li><time datetime="2026-12-28">2026.12.28</time><p>「ころ丸の絵描きうた」の動画をのせました。歌に合わせて、ころ丸を描いてみてください。<br><a href="#uta">絵描きうたを見る</a></p></li>
         <li><time datetime="2026-12-21">2026.12.21</time><p>「だるま大合戦」をバージョン1.0.2にアップデートしました。「このアプリについて」に出るバージョンの表示を直しました。</p></li>
         <li><time datetime="2026-12-20">2026.12.20</time><p>公式サイトをひらきました。「だるま大合戦」シリーズのお知らせは、ここと Instagram・Threads でお届けします。</p></li>
         <li><time datetime="2026-12-20">2026.12.20</time><p>「だるま大合戦3」をつくっています。くわしいことは、決まりしだいお知らせします。</p></li>
@@ -485,7 +561,8 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--kin);outline-offset
 .foot .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:start}
 @media(max-width:760px){.foot .wrap{grid-template-columns:minmax(0,1fr)}}
 .foot img{height:36px;width:auto;margin-bottom:10px}
-.foot nav{display:grid;grid-template-columns:repeat(2,minmax(0,auto));gap:6px 28px}
+.foot nav{display:grid;grid-auto-flow:column;gap:14px 28px}
+@media(max-width:760px){.foot nav{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,auto))}}
 .foot nav div b{display:block;color:var(--kin);font-weight:900;margin-bottom:2px}
 .foot nav a{display:block;padding:5px 0;text-decoration:none}
 .foot nav a:hover{color:var(--washi2);text-decoration:underline}
@@ -512,6 +589,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--kin);outline-offset
   const LINKS = {
     app1: 'https://apps.apple.com/jp/app/%E3%81%A0%E3%82%8B%E3%81%BE%E5%A4%A7%E5%90%88%E6%88%A6/id6832561680',    // 「だるま大合戦」の App Store のページ
     app2: 'https://apps.apple.com/jp/app/%E3%81%A0%E3%82%8B%E3%81%BE%E5%A4%A7%E5%90%88%E6%88%A62/id6838283678',  // 「だるま大合戦2」の App Store のページ
+    app3: '',  // 「だるま大合戦3」の App Store のページ（配信がはじまったら貼りつける）
     instagram: 'https://www.instagram.com/darumadaigassen/',  // Instagram のプロフィール
     threads: 'https://www.threads.com/@darumadaigassen',      // Threads のプロフィール
   };
@@ -528,6 +606,28 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--kin);outline-offset
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const clamp = v => Math.min(1, Math.max(0, v));
 
+  /* 作品の切りかえ：data-pick の中の data-game の箱から、ボタンを自動でつくる。
+     作品をふやすときは、同じ形の箱（data-game="番号" data-label="ボタンの字"）を足すだけでよい */
+  document.querySelectorAll('[data-pick]').forEach(box => {
+    const ps = [...box.querySelectorAll('[data-game]')]; if (ps.length < 2) return;
+    const bar = document.createElement('div'); bar.className = 'pick';
+    bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', box.dataset.pick);
+    const bs = ps.map(p => {
+      const b = document.createElement('button'), n = document.createElement('b'); b.type = 'button';
+      n.textContent = p.dataset.game; b.append(n, p.dataset.label);
+      b.addEventListener('click', () => pick(p)); bar.append(b); return b;
+    });
+    const pick = p => ps.forEach((q, i) => { q.classList.toggle('off', q !== p); bs[i].setAttribute('aria-pressed', q === p); });
+    pick(ps[0]); box.before(bar);
+  });
+
+  /* 絵描きうた：大きな再生ボタン */
+  {
+    const v = document.querySelector('.mv video'), b = document.querySelector('.mv .play');
+    v.controls = false; b.hidden = false;
+    b.addEventListener('click', () => { v.controls = true; b.hidden = true; v.play()?.catch(() => {}); v.focus({ preventScroll: true }); });
+  }
+
   /* 数字が 0 から数え上がる */
   const count = el => el.querySelectorAll('[data-n]').forEach(d => {
     const n = +d.dataset.n, t0 = performance.now();
@@ -537,7 +637,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--kin);outline-offset
 
   /* スクロールで出てくる。画面に入ったかどうかは、実際に見えている画面で判定する
      （スマホのアプリの中で、外側がスクロールする場合も同じように動く） */
-  const groups = [['.sec-h', 'hanko'], ['.info h2', 'hanko'], ['.sec-l', ''], ['.sns-l', ''], ['.card', ''], ['.tale:nth-child(odd)', 'fromL'], ['.tale:nth-child(even)', 'fromR'], ['.say', 'pop'], ['.chara h3', ''], ['.grid li', 'pop'], ['.steps li', ''], ['.btns-h', 'hanko'], ['.btns li', 'pop'], ['.go', ''], ['.howto .note', ''], ['.news li', 'fromL'], ['.sns-c a', 'fromR'], ['.tip', ''], ['.door', 'pop']];
+  const groups = [['.sec-h', 'hanko'], ['.info h2', 'hanko'], ['.sec-l', ''], ['.sns-l', ''], ['.card', ''], ['.tale:nth-child(odd)', 'fromL'], ['.tale:nth-child(even)', 'fromR'], ['.say', 'pop'], ['.chara h3', ''], ['.grid li', 'pop'], ['.mv', ''], ['.kaki h3', ''], ['.kaki li', 'pop'], ['.steps li', ''], ['.btns-h', 'hanko'], ['.btns li', 'pop'], ['.go', ''], ['.howto .note', ''], ['.news li', 'fromL'], ['.sns-c a', 'fromR'], ['.tip', ''], ['.door', 'pop']];
   const rvs = [];
   for (const [sel, k] of groups) document.querySelectorAll(sel).forEach(el => {
     el.style.setProperty('--i', Math.min([...el.parentElement.children].indexOf(el), 8));
