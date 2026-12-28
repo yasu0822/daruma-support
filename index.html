@@ -304,6 +304,8 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--kin);outline-offset
 .grid li.nazo{background:var(--ur2);color:var(--washi);border-style:dashed;border-color:var(--kin);box-shadow:none}
 .grid li.nazo i{color:var(--kin)}
 .grid img{width:100%;max-width:150px;height:auto;aspect-ratio:1;margin:0 auto 4px}
+/* 横に長い絵は、札の左右の余白まで使う（高さは ほかの絵と同じ） */
+.grid img.naga{width:min(100% + 24px,174px);max-width:none;aspect-ratio:7/6;margin-left:calc(50% - min(50% + 12px,87px))}
 .grid b{display:block;font:400 18px/1.3 var(--d)}
 .grid i{font-style:normal;font-size:12.5px;font-weight:900;color:var(--shu2)}
 .grid p{margin:4px 0 0;font-size:14px;line-height:1.6}
@@ -319,7 +321,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--kin);outline-offset
       <li><img src="img/chara/c1-ko.png" alt="" loading="lazy" width="300" height="300"><i>主人公</i><b>ころ丸</b><p>寺の片目だるま。小だるまたちの先頭に立って、ころころ転がっていく。</p></li>
       <li><img src="img/chara/c1-osho.png" alt="" loading="lazy" width="300" height="300"><i>達磨寺</i><b>福然和尚</b><p>達磨寺の和尚。願いがかなったら、ころ丸にもう片方の目を描くと約束する。</p></li>
       <li><img src="img/chara/c1-ishi.png" alt="" loading="lazy" width="300" height="300"><i>仲間</i><b>石だるま</b><p>石でできた壁役。鬼の前に立ちはだかる。</p></li>
-      <li><img src="img/chara/c1-yari.png" alt="" loading="lazy" width="300" height="300"><i>仲間</i><b>槍だるま</b><p>長い槍で、前にいる鬼をまとめて突く。</p></li>
+      <li><img class="naga" src="fuda-1-yari.png" alt="" loading="lazy" width="350" height="300"><i>仲間</i><b>槍だるま</b><p>長い槍で、前にいる鬼をまとめて突く。</p></li>
       <li><img src="fuda-1-yumi.png" alt="" loading="lazy" width="300" height="300"><i>仲間</i><b>弓だるま</b><p>遠くから矢で射抜く。近づかれると弱い。</p></li>
       <li><img src="img/chara/c1-oo.png" alt="" loading="lazy" width="300" height="300"><i>仲間</i><b>大だるま</b><p>寺の切り札。地面ごと鬼をなぎ倒す。</p></li>
       <li><img src="img/chara/c1-ryu.png" alt="" loading="lazy" width="300" height="300"><i>仲間</i><b>龍だるま</b><p>遠くまで炎を吐き、鬼の群れをまとめて焼く。</p></li>
@@ -343,7 +345,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--kin);outline-offset
       <li class="teki"><img src="fuda-2-kasa.png" alt="" loading="lazy" width="300" height="300"><i>虫</i><b>ダンゴムシ</b><p>まるくなったかたい背中で、通せんぼ。「ここは通さないよ」が口ぐせ。</p></li>
       <li class="teki"><img src="fuda-2-ao.png" alt="" loading="lazy" width="300" height="300"><i>木の実</i><b>どんぐり坊や</b><p>遠くから、だるまの頭にどんぐりを投げつける、いたずらっ子。</p></li>
       <li class="teki"><img src="fuda-2-aka.png" alt="" loading="lazy" width="300" height="300"><i>虫</i><b>カブトムシ</b><p>いばりんぼうの力じまん。大きな角で、まとめてすくい投げる。</p></li>
-      <li class="teki"><img src="img/chara/c2-kurogane.png" alt="" loading="lazy" width="300" height="300"><i>なぞの相手</i><b>かかし</b><p>畑に立つ、ふしぎなかかし。自分の名前を、どうしても思い出せない。</p></li>
+      <li class="teki"><img src="fuda-2-kurogane.png" alt="" loading="lazy" width="300" height="300"><i>なぞの相手</i><b>かかし</b><p>畑に立つ、ふしぎなかかし。自分の名前を、どうしても思い出せない。</p></li>
       <li class="nazo"><img src="img/chara/c2-hidden.png" alt="まだ見ぬ仲間の影" loading="lazy" width="300" height="300"><i>おみくじの書で</i><b>？？？</b><p>仲間は、だるまとかかし側をあわせて33。どのページから来るかは、引いてのおたのしみ。</p></li>
     </ul>
     </div>
